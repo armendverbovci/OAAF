@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the OAAF v1.0 decision rules to an assessment.
+"""Apply the OAAF v1.1 decision rules to an assessment.
 
 Usage:
     python3 oaaf_decide.py assessment.json [--framework path/to/oaaf.json] [--markdown]
@@ -168,7 +168,7 @@ def to_markdown(out):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Apply OAAF v1.0 decision rules.")
+    ap = argparse.ArgumentParser(description="Apply OAAF v1.1 decision rules.")
     ap.add_argument("assessment")
     ap.add_argument("--framework", default=None)
     ap.add_argument("--markdown", action="store_true", help="print a readable report instead of JSON")

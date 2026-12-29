@@ -44,7 +44,7 @@ ISO/IEC 42001 sets an organisation-wide AI management system, and the NIST AI RM
 
 ## Is OAAF only for aviation or safety-critical systems?
 
-No. It is sector-neutral and proportionate. A low-consequence system, such as an internal assistant, needs only 8 of the 36 requirements and can be covered in an afternoon. The worked examples include customer service, banking fraud scoring and utility maintenance.
+No. It is sector-neutral and proportionate. A low-consequence system, such as an internal assistant, needs only 9 of the 40 requirements and can be covered in an afternoon. The worked examples include customer service, banking fraud scoring and utility maintenance.
 
 ## Why is there no score?
 

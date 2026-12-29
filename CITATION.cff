@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this framework, please cite it as below."
 type: dataset
 title: "Operational AI Assurance Framework (OAAF)"
-version: "1.0"
-date-released: 2026-11-18
+version: "1.1"
+date-released: 2026-12-29
 authors:
   - family-names: Verbovci
     given-names: Armend
@@ -17,8 +17,8 @@ abstract: >-
   AI system or AI agent should keep operating, be restricted, or be stopped,
   adapted from aviation safety management. A two-question test rates each
   capability of a system; five operational control states cover both the model
-  and the service around it; 36 requirements in seven domains scale with
-  consequence (8 apply to low-consequence systems); and fixed rules turn
+  and the service around it; 40 requirements in seven domains scale with
+  consequence (9 apply to low-consequence systems); and fixed rules turn
   findings into Ready, Ready with Conditions or Not Ready per capability,
   without a numeric score. Includes templates, worked examples including an AI
   agent, a mapping to ISO/IEC 42001, the NIST AI RMF and the EU AI Act, an
@@ -39,12 +39,12 @@ keywords:
   - safety management system
 preferred-citation:
   type: report
-  title: "Operational AI Assurance Framework (OAAF), Version 1.0"
+  title: "Operational AI Assurance Framework (OAAF), Version 1.1"
   authors:
     - family-names: Verbovci
       given-names: Armend
   year: 2026
-  month: 11
+  month: 12
   doi: 10.5281/zenodo.24352952
   publisher:
     name: Zenodo
