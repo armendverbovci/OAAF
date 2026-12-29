@@ -4,7 +4,7 @@ description: Assess whether a deployed AI system or AI agent should keep operati
 license: CC-BY-4.0
 metadata:
   author: Armend Verbovci
-  version: "1.0"
+  version: "1.1"
 ---
 
 # OAAF assessment
@@ -39,9 +39,9 @@ For every Medium or High capability, sketch the decision path: input → AI deci
 
 ## Step 3. Set the Consequence Tier
 
-- Tier 1: minor, easily reversed harm. 8 requirements apply.
-- Tier 2: operational disruption, material financial loss or recoverable harm to individuals. 25 apply.
-- Tier 3: severe or irreversible harm. All 36 apply.
+- Tier 1: minor, easily reversed harm. 9 requirements apply.
+- Tier 2: operational disruption, material financial loss or recoverable harm to individuals. 29 apply.
+- Tier 3: severe or irreversible harm. All 40 apply.
 
 The highest factor governs. Any High capability makes the system at least Tier 2. Record legal or sector classification (for example EU AI Act high-risk) separately; it adds obligations but does not set the tier.
 
@@ -85,7 +85,7 @@ Give the person:
 4. What remains unassessed.
 5. When to reassess: at least every 12 months, after any behavioural change or provider model update, and before returning any stopped capability to service.
 
-Offer the companion spreadsheet (OAAF v1.0 Assessment Workbook) if they want to keep records outside the conversation.
+Offer the companion spreadsheet (OAAF Assessment Workbook, which still follows the v1.0 requirement list) if they want to keep records outside the conversation.
 
 ## Notes
 
