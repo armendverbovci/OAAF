@@ -2,15 +2,14 @@ cff-version: 1.2.0
 message: "If you use this framework, please cite it as below."
 type: dataset
 title: "Operational AI Assurance Framework (OAAF)"
-version: "1.1"
+version: "1.2"
 date-released: 2026-12-29
 authors:
   - family-names: Verbovci
     given-names: Armend
-    email: armendverbovci@gmail.com
     orcid: "https://orcid.org/0009-0007-7664-5234"
 license: CC-BY-4.0
-doi: 10.5281/zenodo.25765259
+doi: 10.5281/zenodo.24352951
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24352951
@@ -47,14 +46,14 @@ keywords:
   - safety management system
 preferred-citation:
   type: report
-  title: "Operational AI Assurance Framework (OAAF), Version 1.1"
+  title: "Operational AI Assurance Framework (OAAF), Version 1.2"
   authors:
     - family-names: Verbovci
       given-names: Armend
       orcid: "https://orcid.org/0009-0007-7664-5234"
   year: 2026
   month: 12
-  doi: 10.5281/zenodo.25765259
+  doi: 10.5281/zenodo.24352951
   publisher:
     name: Zenodo
   license: CC-BY-4.0

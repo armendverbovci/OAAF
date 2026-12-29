@@ -1,9 +1,9 @@
 {
-  "$comment": "Machine-readable summary of the Operational AI Assurance Framework (OAAF) v1.1. The full text (FRAMEWORK.md / PDF) is authoritative.",
+  "$comment": "Machine-readable summary of the Operational AI Assurance Framework (OAAF) v1.2. The full text (FRAMEWORK.md / PDF) is authoritative.",
   "name": "Operational AI Assurance Framework",
   "short_name": "OAAF",
-  "version": "1.1",
-  "date": "2026-12",
+  "version": "1.2",
+  "date": "2027-01",
   "author": "Armend Verbovci",
   "licence": "CC-BY-4.0",
   "summary": "A free, sector-neutral method for deciding, on evidence, whether a deployed AI system or AI agent should keep operating, be restricted, or be stopped, adapted from aviation safety management.",
@@ -537,7 +537,7 @@
       "id": "P7-06",
       "domain_id": "P7",
       "domain": "Human and AI operation",
-      "requirement": "For each capability where Question 1 is Yes and Question 2 is Yes (4.3), there is evidence within the review period that human acceptance is effective: at Tier 1, the rate at which outputs are rejected or changed, reviewed alongside a re-check of a sample of accepted outputs; at Tier 2 and above, a periodic test, such as seeded errors or a blind re-check, with the detection rate recorded against a level set by the organisation.",
+      "requirement": "For each capability where Question 1 is Yes and Question 2 is Yes (4.3), there is evidence within the review period that human acceptance is effective: at Tier 1, the rate at which outputs are rejected or changed, reviewed alongside a re-check of a sample of accepted outputs; at Tier 2 and above, a periodic test, such as seeded errors or a blind re-check, with the detection rate recorded against a level set by the organisation. The organisation defines and justifies its acceptance criteria before the assessment. Seeded-error tests run only in shadow mode, in simulation or as offline re-checks, so that no test error can reach a live outcome.",
       "applies_from_tier": 1,
       "control_critical": false,
       "typical_evidence": [

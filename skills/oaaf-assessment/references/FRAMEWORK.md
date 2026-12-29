@@ -1,63 +1,45 @@
+
 # Operational AI Assurance Framework (OAAF)
 
 ## Deciding, on evidence, whether a deployed AI system should keep operating
 
-Version 1.1, December 2026
+Version 1.2, January 2027
 
-Armend Verbovci
+Armend Verbovci  
+ORCID: 0009-0007-7664-5234
 
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+## Abstract
+
+Most assurance of AI systems takes place before deployment. Operators then face a recurring question with little structured support: should a deployed AI system, or one of its capabilities, keep operating in its current form? This report presents the Operational AI Assurance Framework (OAAF), an integrated, consequence-based method for deciding whether each capability of a deployed AI-enabled system remains acceptable to operate. OAAF adapts the operating regime of aviation safety management to AI systems and agents in any sector. Each capability is rated with two questions: whether a person must actively accept its output before it takes effect, with that acceptance shown to be effective, and whether an error would be irreversible before detection or would exceed a set materiality threshold. Five operational control states link findings to action. Forty requirements in seven domains scale with consequence, from nine for low-consequence systems to forty for high-consequence ones. Predefined rules turn findings into one of three outcomes per capability: Ready, Ready with Conditions or Not Ready. The method operationalises negative-space assurance, the monitoring of outputs that become action with no person reviewing them, and examines the boundaries between organisational functions where controls are often assumed. An annex sets out the operator responsibilities that remain alongside EUROCAE ED-324 / SAE ARP6983. The worked examples are synthetic, and the rules have been checked only by the author. The degree of agreement between independent assessors has not yet been established; an open Two-Assessor Challenge is provided to test it.
+
+**Keywords:** operational AI assurance; post-deployment monitoring; AI risk management; human oversight; automation bias; safety management systems; AI agents
 
 ## Document control
 
 | Item | Detail |
 |---|---|
 | Title | Operational AI Assurance Framework (OAAF) |
-| Version | 1.1 (first revision: effective human acceptance, stop and restart plan, regression testing, handover to people, and operator responsibilities alongside EUROCAE ED-324 / SAE ARP6983) |
-| Date | December 2026 |
-| Author | Armend Verbovci |
-| Contact | armend.verbovci@gmail.com |
+| Version | 1.2 (corrections and clarifications after independent review; no change to the decision rules or requirement counts) |
+| Date | January 2027 |
+| Author | Armend Verbovci, ORCID 0009-0007-7664-5234 |
+| Feedback | github.com/armendverbovci/OAAF (issues) |
 | Licence | CC BY 4.0. You may copy, adapt and use this framework, including commercially, provided you credit the author. |
-| Status | Published method for use and comment. Not a standard, certification scheme or legal guidance. |
+| Status | Published professional method for use and comment. Not a standard, certification scheme, validated research instrument or legal guidance. |
+| Changes | Changes from earlier versions are listed in Annex G. |
 
-**Suggested citation.** Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.25765259
+**Suggested citation.** Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.2.* Zenodo. https://doi.org/10.5281/zenodo.24352951 (this DOI covers all versions and resolves to the latest).
 
 **Statement of independence.** This framework was developed by the author in a personal capacity, in his own time, from public standards, published literature and general professional knowledge. It does not use, describe or represent the material, systems, data or views of any employer, client or regulator. All worked examples are synthetic.
 
-**How this framework was developed.** The author developed OAAF with the help of AI assistants (large language models), used for drafting, restructuring and challenging the text. The concepts, the decision rules and every final wording choice are the author's, and he reviewed all of the content. This is stated so that readers can weigh the work accordingly.
+**How this framework was developed.** The author developed OAAF with the help of AI assistants (large language models), used for drafting, restructuring and challenging the text. The concepts, the decision rules and every final wording choice are the author's, and he reviewed all of the content. Every reference was checked against its primary source (the publisher, the Official Journal, the standards body or the DOI registry) before publication. This is stated so that readers can weigh the work accordingly.
 
 **Disclaimer.** OAAF is offered as a practical method. Applying it does not establish compliance with any law or standard, and it does not replace sector regulation, legal advice or a competent safety assessment. Users remain responsible for their own decisions.
 
-**Feedback.** Comments, corrections and results from real use are welcome by email. Later versions will be published under the same record.
-
-## Changes from version 1.0
-
-Version 1.1 is the first revision to change how OAAF works, not only how it is explained. It adds four requirements, tightens four and adds an annex relating OAAF to EUROCAE ED-324 / SAE ARP6983, the first aviation development assurance standard for machine learning. Following the rule in 9.5, each change cites the finding that justifies it. The changes were made in three review stages during December 2026, recorded in Annex G. The decision rules, control states and outcomes are unchanged.
-
-| Area | Change in version 1.1 | Finding that justifies it |
-|---|---|---|
-| Front matter, 1, 4.8, Annex C.2, 9.4 | AI-assistance statement; executive summary led by the three core ideas; explanation of how the tiers and numbers were set (4.8); independent test and success criterion (Annex C.2); tooling note (9.4). | Independent review of version 1.0 found the method's value hard to see quickly, the numbers unexplained and the reproducibility claim unproven. |
-| 4.3, Question 1 | Human acceptance counts only while it is shown to be effective (P7-06). Where it is not, the capability is rated as if no human accepts its output. | A reviewer who approves nearly every output in a few seconds is not a control, yet version 1.0 gave full credit for any positive act. |
-| P1-05 | Stop authority must be reachable, with the access needed, whenever the capability operates, and the date of the last exercise is recorded. | Naming who can stop a system says nothing about whether that person can be reached at 2 am, or whether the stop has been tried recently. |
-| P3-07 (new) ◆ | Stop and restart plan: queued and in-progress actions, actions in an unknown state, restart authority and evidence, exercised with work in the queue. | A stop is not instantaneous. Actions already queued can still take effect after the stop, and a timed-out action may or may not have happened. |
-| P7-06 (new) | Evidence that human acceptance of consequential outputs is effective. | As for 4.3 above. |
-| P6-06 (new) | Reference test set and regression testing for every new model version, including supplier updates. | The first issue of ED-324 covers only models frozen before entry into service, so every retraining is a new version. Version 1.0 required changes to be classified and re-assessed (P6-03, P6-04) but named no test that would show a new version is no worse than the one in service. |
-| P7-07 (new) | People expected to take over when a capability is restricted, stopped or unavailable can do the task without the AI, and the handover is defined and exercised. | Reliance on the AI was covered (P7-02) but not skill fade or the handover back to people, on which every stop plan and fallback depends. |
-| P7-02 | Trust calibration named; people who hold each role take part in the assessment. | A human factors assessment made without the people who use the tool misses how it is actually used. |
-| P5-01 | The reporting channel covers unexpected behaviour that has caused no harm. | Early signs of a machine learning problem are often odd but harmless outputs, which users notice and do not report because nothing went wrong. |
-| P1-04 | Evidence refers to the supplier model change clauses in Annex A5. | Contract terms for model changes were not defined. |
-| Annex A | New System Card and capability register fields for stop cover, last exercise, acceptance evidence, development assurance level, training data identity and reference test set; new A5 checklist of supplier model change clauses and A6 human factors assessment outline. | Supports P1-04, P1-05, P3-07, P6-06, P7-02, P7-06 and P7-07. |
-| Annex B | Notes on how the new requirements affect the three worked examples. | Shows the effect of the new rules on worked cases. |
-| Annex H (new) | Relationship to EUROCAE ED-324 / SAE ARP6983 and the EASA AI framework: scope boundary, responsibilities that remain with the operator, mapping, choosing first applications within the assurance ceiling, human factors, retraining and supplier changes, and a note for authorities. | ED-324 is targeted for publication on 31 December 2026 and leaves human factors, in-service ownership and control of retrained models to the operator. |
-| 2.6, Annex D, References | EN 18286:2026, ISO/IEC 27090:2026, EASA NPA 2025-07 and the FAA roadmap added; Annex D maps the new requirements to Articles 14 and 15 of the EU AI Act. | Developments since version 1.0. |
-| 4.7, 4.8, Section 6 | Requirement counts are now 9, 29 and 40 (previously 8, 25 and 36). | Result of the four new requirements. |
-| Section 9 | Updated to describe the current version; 9.5 widened to cover substantive review findings. | Section 9 described the framework as version 1.0. |
-
-**Effect on existing assessments.** An assessment made under version 1.0 remains valid except for these items: Question 1 for any capability where Question 2 is Yes and a human accepts the output; P1-05, P5-01 and P7-06 at every tier; and P3-07, P6-06, P7-02 and P7-07 at Tier 2 and above. P3-07 is control-critical; the other new requirements are not. Re-assessing those items brings an assessment up to version 1.1.
+**Feedback.** Comments, corrections and results from real use are welcome through the issues page of the GitHub repository. Later versions will be published under the same record.
 
 ## Contents
-
-Changes from version 1.0
 
 1. Executive summary
 2. Introduction
@@ -88,7 +70,7 @@ OAAF answers one question for a deployed AI system: **should this system keep ru
 2. **Watch the path nobody looks at.** Human review tends to follow what the AI flags. OAAF requires monitoring of what the system approved, skipped or deprioritised with no human involved. This is called negative-space assurance.
 3. **Authority to stop is not the same as the means to stop.** A named owner who cannot actually restrict or stop a capability within a set response time, at any hour it operates, is a control deficiency, not a control. And a stop is not instant: work already queued has to be dealt with.
 
-**What OAAF adds to existing frameworks.** ISO/IEC 42001 and the NIST AI RMF set up the management system and the outcomes. An operating runbook covers availability and incidents. Neither normally gives a fixed rule for when one capability of one live system must be restricted or stopped, who decides, and what evidence is needed to restart it. OAAF provides that rule, derived from aviation safety management, and is designed so that two assessors reach the same answer from the same evidence. In aviation, EUROCAE ED-324 / SAE ARP6983 addresses how a machine learning component is developed and assured; OAAF addresses how the system around it is operated once it is in service, including the responsibilities the standard leaves to the operator: human factors in service, control of retrained models and the plan for stopping (Annex H).
+**What OAAF adds to existing frameworks.** ISO/IEC 42001 and the NIST AI RMF set up the management system and the outcomes. An operating runbook covers availability and incidents. Neither normally gives a fixed rule for when one capability of one live system must be restricted or stopped, who decides, and what evidence is needed to restart it. OAAF provides that rule, derived from aviation safety management. Its predefined assessment and decision rules are intended to improve consistency between assessors; the degree of agreement between independent assessors has not yet been established through empirical testing (9.1, Annex C.2). In aviation, EUROCAE ED-324 / SAE ARP6983 addresses how a machine learning component is developed and assured; OAAF addresses how the system around it is operated once it is in service, including the responsibilities the standard leaves to the operator: human factors in service, control of retrained models and the plan for stopping (Annex H).
 
 Most AI assurance effort today goes into the period before a system is switched on: evaluations, benchmarks, red-teaming, impact assessments and policy sign-off. Far less goes into the question an operator actually faces every day once the system is live: **should this system keep running, in this form, right now?** NIST's report on monitoring deployed AI systems (NIST AI 800-4, March 2026) put it plainly: monitoring best practice, validated methods and even common terminology are still nascent.
 
@@ -138,7 +120,7 @@ Regulation is moving in the same direction. The EU AI Act requires providers of 
 
 - Owners and operators of deployed AI systems, including AI agents, who need to know whether they are in control.
 - Heads of AI governance, risk, compliance or internal audit who need an operational test beneath their policy framework.
-- Independent assessors who need a method that two people can apply and reach the same answer.
+- Independent assessors who need a method with predefined rules that two people can apply to the same evidence.
 - Regulators and sector bodies looking for a practical example of in-service AI assurance.
 
 ### 2.5 Origin
@@ -151,7 +133,7 @@ OAAF builds on and complements existing frameworks rather than competing with th
 
 - **ISO/IEC 42001** sets the management system for AI at organisation level. **ISO/IEC 23894** covers AI risk management and **ISO/IEC 42005** covers AI system impact assessment across the lifecycle. **ISO/IEC TS 8200** addresses controllability of automated AI systems. OAAF assumes these may exist and provides the system-level operating regime beneath them.
 - The **NIST AI Risk Management Framework** (Govern, Map, Measure, Manage) defines outcomes and can be applied to individual systems. OAAF offers one concrete way to carry out Measure and Manage once a system is in service. **NIST AI 800-4** (2026) describes why monitoring deployed AI is hard; OAAF proposes a practical structure for doing it.
-- **EN 18286:2026** (Artificial intelligence. Quality management system) is the first harmonised standard under the EU AI Act, adopted by the European Commission in October 2026. It supports the provider obligations on the quality management system and technical documentation (Articles 17(1) and 11(1)) and uses the same management system structure as ISO/IEC 42001, although ISO/IEC 42001 on its own does not give a presumption of conformity. **ISO/IEC 27090:2026** gives guidance on security threats specific to AI systems, such as data poisoning and model theft. OAAF treats both as sources of evidence under the Boundary Rule (7.2).
+- **EN 18286:2026** (Artificial intelligence. Quality management system) is the first harmonised standard under the EU AI Act, adopted by the European Commission in October 2026. Its reference was published by Commission Implementing Decision (EU) 2026/2274, and it covers the quality management system that providers must have under Article 17, including post-market monitoring processes. ISO/IEC 42001 on its own does not give a presumption of conformity. **ISO/IEC 27090:2026** gives guidance on security threats specific to AI systems, such as data poisoning and model theft. OAAF treats both as sources of evidence under the Boundary Rule (7.2).
 - In aviation, **EUROCAE ED-324 / SAE ARP6983** sets out development assurance for systems that implement machine learning, in the airborne and air traffic management domains. EASA's Concept Paper on Artificial Intelligence (Issue 02, 2024; Proposed Issue 03, June 2026) and its first rulemaking proposal on AI, NPA 2025-07 under RMT.0742, set out the regulatory expectations in Europe. These address how an AI component is developed and assured before it enters service. The first issue of ED-324 is limited to non-adaptive models trained by supervised learning and leaves human factors and information security to companion reports. OAAF addresses how the system around the component is operated afterwards, including those matters in service. Annex H sets out the relationship and the scope boundary.
 
 Several 2026 publications cover ground adjacent to OAAF and are worth reading alongside it:
@@ -162,7 +144,9 @@ Several 2026 publications cover ground adjacent to OAAF and are worth reading al
 - **The Decision Evidence Maturity Model** (Solozobov, 2026) tests whether the evidence an agent system keeps can actually answer a specific question about a specific decision.
 - **AI as an Aviation Safety Decision Maker** (Clark, 2026) argues that aviation safety management systems must evolve to treat AI as both a hazard source and a safety control.
 
-OAAF's contribution is not any single concept in that list. Operating envelopes, escalation states and evidence requirements appear in several of them. Its contribution is the combination of: an in-service operating regime that runs for the life of the system, including occurrence learning, change from external providers and return to service; explicit treatment of negative space and organisational seams; sector neutrality; and decision rules designed so that two assessors reach the same conclusion from the same evidence.
+Earlier academic work frames the problem OAAF addresses. Safety assurance cases for machine learning, such as AMLAS (Hawkins et al., 2021), build a structured argument that an ML component is acceptably safe before it is used; dynamic safety cases (Denney, Pai and Habli, 2015) argue that such cases must be kept current through monitoring during operation. OAAF takes the through-life view of the second and applies it at the level of an operator's live capabilities rather than a safety argument for a component. Human and automation research explains why its human-oversight requirements are needed: automation leaves people with the hardest tasks while eroding their skill (Bainbridge, 1983), people misuse, disuse and abuse automation in predictable ways (Parasuraman and Riley, 1997), and reliance should match the automation's actual reliability (Lee and See, 2004). P7-02, P7-06 and P7-07 turn those findings into requirements an assessor can test.
+
+OAAF's contribution is not any single concept. Operating envelopes, escalation states, evidence requirements, monitoring of unreviewed decisions and through-life assurance all appear in the work above. Its contribution is an integrated, consequence-based method for deciding, per capability, whether a deployed AI-enabled system remains acceptable to operate: an in-service operating regime that runs for the life of the system, including occurrence learning, change from external providers and return to service; a specific operationalisation of negative-space monitoring and of the seams between organisational functions; sector neutrality; and predefined decision rules intended to make assessors' conclusions consistent, which remain to be tested independently.
 
 ## 3. Principles
 
@@ -233,6 +217,8 @@ The Consequence Tier sets which requirements apply. It is a scoping device, not 
 
 The highest applicable factor governs. **A system with any High capability is at least Tier 2.**
 
+A Tier 1 system can still contain Medium capabilities. One case is a capability where a person accepts each output (Question 1 Yes) and an error would cross the organisation's materiality threshold (Question 2 Yes), but the worst credible harm, given that acceptance, remains minor and easily reversed. This is why P7-06 applies from Tier 1: the tier rests on that acceptance, so the acceptance must be shown to work. If P7-06 is not met, Question 1 becomes No, the capability becomes High and the system moves to Tier 2.
+
 ### 4.5 Note the regulatory overlay
 
 Legal or sector classification (for example EU AI Act high-risk status, financial, medical or aviation regulation) is recorded separately. It adds obligations regardless of tier but does not itself set the tier. A system can be Tier 2 by consequence and carry heavy regulatory obligations, or the reverse.
@@ -286,84 +272,84 @@ Leaving S3 or S4 requires the restart authority and conditions in the stop plan 
 
 ## 6. Requirements
 
-There are 40 requirements in seven domains. Each is tagged with the tier from which it applies; it then applies at every higher tier. Requirements marked **◆** are **control-critical**: they are the requirements an organisation needs in order to detect a problem and stop it. They carry more weight in the decision rules (Section 7.3).
+There are 40 requirements in seven domains. Each is tagged with the tier from which it applies; it then applies at every higher tier. Requirements marked **◆**, and Yes in the Control-critical column, are **control-critical**: they are the requirements an organisation needs in order to detect a problem and stop it. They carry more weight in the decision rules (Section 7.3).
 
 Each requirement is written to pass one test: *what specific evidence would make an assessor say yes rather than no?* The typical evidence column gives examples, not an exhaustive list.
 
 ### P1 Accountability and authority
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P1-01 ◆ | A named individual is designated as accountable owner of the deployed system. | 1 | Appointment record, System Card |
-| P1-02 | Technical, risk and business responsibilities for the system are documented and assigned to named roles. | 2 | Responsibility matrix |
-| P1-03 | An escalation path from the accountable owner to senior management is documented. | 2 | Procedure, organisation chart |
-| P1-04 | An accountability statement sets out the responsibilities of suppliers, model providers and deployers. | 3 | Signed statement, contract clauses (Annex A5 where a supplier provides the model) |
-| P1-05 ◆ | (a) The accountable owner holds documented authority to *initiate* restriction or stopping of any capability; (b) a mechanism exists to *execute* it within a response time set for each capability, it has been exercised within the review period, and the date of the last exercise is recorded; and (c) a person holding that authority, with the access needed to use the mechanism, can be reached at all times the capability operates, including outside working hours. | 2 | Delegation of authority, runbook, dated exercise record, on-call or out-of-hours rota |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P1-01 ◆ | A named individual is designated as accountable owner of the deployed system. | 1 | Yes | Appointment record, System Card |
+| P1-02 | Technical, risk and business responsibilities for the system are documented and assigned to named roles. | 2 | No | Responsibility matrix |
+| P1-03 | An escalation path from the accountable owner to senior management is documented. | 2 | No | Procedure, organisation chart |
+| P1-04 | An accountability statement sets out the responsibilities of suppliers, model providers and deployers. | 3 | No | Signed statement, contract clauses (Annex A5 where a supplier provides the model) |
+| P1-05 ◆ | (a) The accountable owner holds documented authority to *initiate* restriction or stopping of any capability; (b) a mechanism exists to *execute* it within a response time set for each capability, it has been exercised within the review period, and the date of the last exercise is recorded; and (c) a person holding that authority, with the access needed to use the mechanism, can be reached at all times the capability operates, including outside working hours. | 2 | Yes | Delegation of authority, runbook, dated exercise record, on-call or out-of-hours rota |
 
 ### P2 Context, hazards and risk
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P2-01 | Foreseeable misuse and credible failure modes relevant to the operating context are documented. | 1 | Hazard list on the System Card |
-| P2-02 | Structured hazard identification covers model, data, integration, infrastructure, human-factors and external-dependency failure modes, including hazards whose controls are owned by other functions (see the Boundary Rule, 7.2). | 2 | Hazard log with owner and interface recorded for each hazard |
-| P2-03 | Risk is assessed using a documented method covering at least severity and likelihood, and where relevant detectability and control effectiveness. | 2 | Risk register, method statement |
-| P2-04 | The risk record is reviewed at a defined interval of no more than 12 months, and after every material change and every occurrence classed as Deviation or above. | 3 | Review records |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P2-01 | Foreseeable misuse and credible failure modes relevant to the operating context are documented. | 1 | No | Hazard list on the System Card |
+| P2-02 | Structured hazard identification covers model, data, integration, infrastructure, human-factors and external-dependency failure modes, including hazards whose controls are owned by other functions (see the Boundary Rule, 7.2). | 2 | No | Hazard log with owner and interface recorded for each hazard |
+| P2-03 | Risk is assessed using a documented method covering at least severity and likelihood, and where relevant detectability and control effectiveness. | 2 | No | Risk register, method statement |
+| P2-04 | The risk record is reviewed at a defined interval of no more than 12 months, and after every material change and every occurrence classed as Deviation or above. | 3 | No | Review records |
 
 ### P3 Operational boundaries
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P3-01 ◆ | Conditions requiring restriction, containment or cessation of operation are documented and provided to the accountable owner. | 1 | Operating limits on the System Card |
-| P3-02 ◆ | Operational control states are defined for this system, covering both model condition and service condition, including fail-safe or fail-open behaviour when the AI is unavailable. | 2 | State definitions |
-| P3-03 ◆ | Measurable trigger conditions are defined for each transition between states. | 2 | Trigger table, alert configuration |
-| P3-04 ◆ | Decision authority is defined for each transition between states. | 3 | Authority table |
-| P3-05 | State transitions and their rationale are logged. | 3 | State log |
-| P3-06 ◆ | The system's technical permissions in other systems are limited to the capabilities declared in the System Definition. Any further permission is removed, or declared and assessed. | 2 | Permission inventory compared with capability list |
-| P3-07 ◆ | For each Medium or High capability, a stop plan sets out: (a) what happens to actions already queued or in progress when the capability is stopped (cancel, complete or hold); (b) how actions whose outcome is unknown, such as a timed-out transaction, are identified and settled; and (c) who may restart the capability and on what evidence, which as a minimum is an understood cause and either a fix or a time-limited risk acceptance under 7.4. The plan has been exercised with work in the queue within the review period. | 2 | Stop plan, exercise record showing the queue before and after the stop, reconciliation record |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P3-01 ◆ | Conditions requiring restriction, containment or cessation of operation are documented and provided to the accountable owner. | 1 | Yes | Operating limits on the System Card |
+| P3-02 ◆ | Operational control states are defined for this system, covering both model condition and service condition, including fail-safe or fail-open behaviour when the AI is unavailable. | 2 | Yes | State definitions |
+| P3-03 ◆ | Measurable trigger conditions are defined for each transition between states. | 2 | Yes | Trigger table, alert configuration |
+| P3-04 ◆ | Decision authority is defined for each transition between states. | 3 | Yes | Authority table |
+| P3-05 | State transitions and their rationale are logged. | 3 | No | State log |
+| P3-06 ◆ | The system's technical permissions in other systems are limited to the capabilities declared in the System Definition. Any further permission is removed, or declared and assessed. | 2 | Yes | Permission inventory compared with capability list |
+| P3-07 ◆ | For each Medium or High capability, a stop plan sets out: (a) what happens to actions already queued or in progress when the capability is stopped (cancel, complete or hold); (b) how actions whose outcome is unknown, such as a timed-out transaction, are identified and settled; and (c) who may restart the capability and on what evidence, which as a minimum is an understood cause and either a fix or a time-limited risk acceptance under 7.4. The plan has been exercised with work in the queue within the review period. | 2 | Yes | Stop plan, exercise record showing the queue before and after the stop, reconciliation record |
 
 ### P4 Continuous assurance
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P4-01 ◆ | Operational performance is monitored and reviewed by a named person at a defined interval. | 1 | Dashboard, review record |
-| P4-02 | Safety-relevant indicators are distinguished from general performance indicators. | 2 | Indicator list with classification |
-| P4-03 ◆ | Targets and trigger levels are defined for safety-relevant indicators and linked to the state triggers in P3-03. | 2 | Indicator specification |
-| P4-04 | Assurance coverage is reported using hazard-signal mapping: for each hazard in the risk record, whether an operational signal exists that would detect it before harm (full, partial or none), reported as three counts. *Interim method; see 9.2.* | 3 | Hazard-signal map |
-| P4-05 | Both leading indicators (conditions that precede harm) and lagging indicators (harm and near misses that occurred) are tracked at a defined interval. | 3 | Indicator reports |
-| P4-06 ◆ | For each High capability, monitoring covers the path where output became action with no human acceptance, using sampling, outcome tracking or independent checks. | 2 | Negative-space monitoring records |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P4-01 ◆ | Operational performance is monitored and reviewed by a named person at a defined interval. | 1 | Yes | Dashboard, review record |
+| P4-02 | Safety-relevant indicators are distinguished from general performance indicators. | 2 | No | Indicator list with classification |
+| P4-03 ◆ | Targets and trigger levels are defined for safety-relevant indicators and linked to the state triggers in P3-03. | 2 | Yes | Indicator specification |
+| P4-04 | Assurance coverage is reported using hazard-signal mapping: for each hazard in the risk record, whether an operational signal exists that would detect it before harm (full, partial or none), reported as three counts. *Interim method; see 9.2.* | 3 | No | Hazard-signal map |
+| P4-05 | Both leading indicators (conditions that precede harm) and lagging indicators (harm and near misses that occurred) are tracked at a defined interval. | 3 | No | Indicator reports |
+| P4-06 ◆ | For each High capability, monitoring covers the path where output became action with no human acceptance, using sampling, outcome tracking or independent checks. | 2 | Yes | Negative-space monitoring records |
 
 ### P5 Occurrence and learning
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P5-01 | A channel exists for reporting problems with system output, including unexpected behaviour that has caused no harm, and users and affected staff know how to use it. | 1 | Channel, reports received, including reports classed as Observation |
-| P5-02 | Occurrences are classified using a taxonomy that distinguishes at least deviation, near miss and incident (see Annex F). | 2 | Occurrence log |
-| P5-03 | Occurrences classed as Deviation or above are investigated for cause, and corrective action is recorded. | 2 | Investigation reports, action log |
-| P5-04 | A return-to-service process is defined and evidenced for any capability leaving S3 or S4. | 3 | Return-to-service records |
-| P5-05 | Lessons from occurrences are fed into the risk record (P2) and the change process (P6). | 3 | Traceable updates |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P5-01 | A channel exists for reporting problems with system output, including unexpected behaviour that has caused no harm, and users and affected staff know how to use it. | 1 | No | Channel, reports received, including reports classed as Observation |
+| P5-02 | Occurrences are classified using a taxonomy that distinguishes at least deviation, near miss and incident (see Annex F). | 2 | No | Occurrence log |
+| P5-03 | Occurrences classed as Deviation or above are investigated for cause, and corrective action is recorded. | 2 | No | Investigation reports, action log |
+| P5-04 | A return-to-service process is defined and evidenced for any capability leaving S3 or S4. | 3 | No | Return-to-service records |
+| P5-05 | Lessons from occurrences are fed into the risk record (P2) and the change process (P6). | 3 | No | Traceable updates |
 
 ### P6 Change assurance
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P6-01 | A configuration baseline is maintained that is sufficient to reconstruct the system that produced any given output: model and version, prompts and instructions, tools and the permissions they used, data and knowledge sources, persistent memory or context stores, and thresholds. | 1 | Configuration records, version history |
-| P6-02 | The operational significance of each change is assessed and recorded before release, judged by its potential effect on behaviour, boundaries, controls or risk, not by its technical size. | 1 | Change records |
-| P6-03 | Changes are classified by impact level (administrative, configuration, behavioural, functional, boundary, safety control), with evidence requirements that increase with impact. | 2 | Change procedure, classified changes |
-| P6-04 | Changes classed as behavioural or higher are re-assessed against the risk record and operational boundaries before release. | 3 | Re-assessment records |
-| P6-05 | External dependencies that can materially change system behaviour, including model providers and third-party data, are subject to change detection, version pinning, supplier notification, or evidenced compensating monitoring, in proportion to their significance. | 2 | Supplier terms (Annex A5), version pinning, drift monitoring |
-| P6-06 | For each machine learning model, a reference test set and acceptance criteria are kept under configuration control, covering the defined operating conditions and the failure modes in the hazard log. Every new model version, whether from retraining, fine-tuning, replacement or a supplier update, is tested against them and compared with the version in service before release, and the result is recorded with the change. Where a supplier's change cannot be tested before release, it is tested as soon as it is detected (P6-05), and the affected capabilities are held at S1 or above until the result is known. | 2 | Reference test set record, regression results comparing old and new versions, change record |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P6-01 | A configuration baseline is maintained that is sufficient to reconstruct the system that produced any given output: model and version, prompts and instructions, tools and the permissions they used, data and knowledge sources, persistent memory or context stores, and thresholds. | 1 | No | Configuration records, version history |
+| P6-02 | The operational significance of each change is assessed and recorded before release, judged by its potential effect on behaviour, boundaries, controls or risk, not by its technical size. | 1 | No | Change records |
+| P6-03 | Changes are classified by impact level (administrative, configuration, behavioural, functional, boundary, safety control), with evidence requirements that increase with impact. | 2 | No | Change procedure, classified changes |
+| P6-04 | Changes classed as behavioural or higher are re-assessed against the risk record and operational boundaries before release. | 3 | No | Re-assessment records |
+| P6-05 | External dependencies that can materially change system behaviour, including model providers and third-party data, are subject to change detection, version pinning, supplier notification, or evidenced compensating monitoring, in proportion to their significance. | 2 | No | Supplier terms (Annex A5), version pinning, drift monitoring |
+| P6-06 | For each machine learning model, a reference test set and acceptance criteria are kept under configuration control, covering the defined operating conditions and the failure modes in the hazard log. Every new model version, whether from retraining, fine-tuning, replacement or a supplier update, is tested against them and compared with the version in service before release, and the result is recorded with the change. Where a supplier's change cannot be tested before release, it is tested as soon as it is detected (P6-05), and the affected capabilities are held at S1 or above until the result is known. | 2 | No | Reference test set record, regression results comparing old and new versions, change record |
 
 ### P7 Human and AI operation
 
-| ID | Requirement | Tier | Typical evidence |
-|---|---|---|---|
-| P7-01 | Every human role that receives, accepts or acts on system output is identified. | 1 | Role list |
-| P7-02 | Risks of over-reliance and under-reliance, including whether users' trust matches the system's actual reliability, are assessed for each such role, with people who hold that role taking part. | 2 | Human factors assessment (outline in Annex A6), list of participants |
-| P7-03 | Escalation authority and criteria are documented for each such role. | 2 | Procedure |
-| P7-04 | Competency requirements are defined and current for everyone holding intervention authority. | 3 | Training and competency records |
-| P7-05 | Degradation of oversight effectiveness is assessed, including workload, alert saturation, complacency and incentives that discourage challenge. | 3 | Assessment, workload data |
-| P7-06 | For each capability where Question 1 is Yes and Question 2 is Yes (4.3), there is evidence within the review period that human acceptance is effective: at Tier 1, the rate at which outputs are rejected or changed, reviewed alongside a re-check of a sample of accepted outputs; at Tier 2 and above, a periodic test, such as seeded errors or a blind re-check, with the detection rate recorded against a level set by the organisation. | 1 | Rejection and change rates, review time data, seeded-error or re-check results |
-| P7-07 | Where people are expected to carry out a task themselves when a capability is restricted, stopped or unavailable: (a) the handover is defined, covering who is told, what information they receive about work in progress, and how quickly they must take over; and (b) the people concerned have shown, within the review period, that they can carry out the task without the AI at the expected workload, through practice, exercises or simulation. | 2 | Handover procedure, reversion exercise or simulator records, skill retention or currency records |
+| ID | Requirement | Tier | Control-critical | Typical evidence |
+|-----------|-----------------------------------------|-------|-------------|----------------------------|
+| P7-01 | Every human role that receives, accepts or acts on system output is identified. | 1 | No | Role list |
+| P7-02 | Risks of over-reliance and under-reliance, including whether users' trust matches the system's actual reliability, are assessed for each such role, with people who hold that role taking part. | 2 | No | Human factors assessment (outline in Annex A6), list of participants |
+| P7-03 | Escalation authority and criteria are documented for each such role. | 2 | No | Procedure |
+| P7-04 | Competency requirements are defined and current for everyone holding intervention authority. | 3 | No | Training and competency records |
+| P7-05 | Degradation of oversight effectiveness is assessed, including workload, alert saturation, complacency and incentives that discourage challenge. | 3 | No | Assessment, workload data |
+| P7-06 | For each capability where Question 1 is Yes and Question 2 is Yes (4.3), there is evidence within the review period that human acceptance is effective: at Tier 1, the rate at which outputs are rejected or changed, reviewed alongside a re-check of a sample of accepted outputs; at Tier 2 and above, a periodic test, such as seeded errors or a blind re-check, with the detection rate recorded against a level set by the organisation. The organisation defines and justifies its acceptance criteria before the assessment. Seeded-error tests run only in shadow mode, in simulation or as offline re-checks, so that no test error can reach a live outcome. | 1 | No | Rejection and change rates, review time data, seeded-error or re-check results |
+| P7-07 | Where people are expected to carry out a task themselves when a capability is restricted, stopped or unavailable: (a) the handover is defined, covering who is told, what information they receive about work in progress, and how quickly they must take over; and (b) the people concerned have shown, within the review period, that they can carry out the task without the AI at the expected workload, through practice, exercises or simulation. | 2 | No | Handover procedure, reversion exercise or simulator records, skill retention or currency records |
 
 **Cross-cutting concerns.** Cybersecurity (including prompt injection and manipulation), data integrity, privacy and resilience are not separate domains. They appear as hazards in P2, as service conditions in P3 and as dependencies in P6. AI-specific threats such as prompt injection, data poisoning and adversarial input belong in the hazard log; ISO/IEC 27090 is a useful source. Organisations with existing security and privacy controls should record them as evidenced controls under the Boundary Rule (7.2), not duplicate them.
 
@@ -400,7 +386,7 @@ Every Partially Compliant or Not Demonstrated result becomes a finding. Its crit
 | **Other requirement** | Significant | Significant | Routine |
 
 - A finding that applies to more than one capability, such as the absence of an accountable owner, is rated separately for each capability it affects.
-- An assessor may raise a finding by one level, with written reasons. A finding may never be lowered.
+- An assessor may raise a finding by one level, with written reasons. A finding may never be lowered. This conservative safeguard adds some assessor discretion, so raised findings are recorded separately and counted in the Two-Assessor Challenge (Annex C.2).
 - There are three levels only. There is no fourth level and no numeric score.
 
 ### 7.4 Decision outcomes
@@ -481,7 +467,8 @@ Agents are covered by the same structure. In practice:
 - P3-06 matters most: agents often run with broad service credentials, so the system can do more than its declared capabilities, and anything undeclared has never been rated;
 - persistent memory and context stores are part of the configuration baseline (P6-01), because they change behaviour without any code or prompt change;
 - the agent's choices *not* to act (items skipped, deprioritised or deferred) are negative space and fall under P4-06 when the capability is High;
-- a stop rarely halts an agent at once: tool calls already issued, queued messages, scheduled tasks and automatic retries can still take effect, so the stop plan (P3-07) must cover them.
+- a stop rarely halts an agent at once: tool calls already issued, queued messages, scheduled tasks and automatic retries can still take effect, so the stop plan (P3-07) must cover them;
+- capabilities can combine: two actions that are each rated Low or Medium, such as reading internal records and sending an external summary, can together produce a High outcome such as disclosure of data. Rate chains of tool actions that the agent can perform without a person in between as a capability of their own, and record the chain in the capability register.
 
 ### 8.5 Starting from an existing management system
 
@@ -489,11 +476,11 @@ Organisations with ISO/IEC 42001, a model risk framework or a functioning change
 
 ## 9. Limitations and open issues
 
-This section describes version 1.1. Its weaknesses are stated plainly so that users can judge them.
+This section describes version 1.2. Its weaknesses are stated plainly so that users can judge them.
 
 ### 9.1 Reproducibility is designed for, not yet proven
 
-The decision rules were checked by one author assessing the same synthetic case from two deliberately different viewpoints (Annex C). The two viewpoints converged under these rules where they had diverged before. That is a design check by a single author, not evidence of agreement between independent assessors, and it has not yet been tested on a real system. Annex C.2 sets out the independent test now open to anyone, and the result that would count as success. Results will be published in a later version, whether or not they support the claim. Version 1.1 does not yet include results from the challenge.
+The decision rules were checked by one author assessing the same synthetic case from two deliberately different viewpoints (Annex C). The two viewpoints converged under these rules where they had diverged before. That is a design check by a single author, not evidence of agreement between independent assessors, and it has not yet been tested on a real system. Annex C.2 sets out the independent test now open to anyone, and the result that would count as success. Results will be published in a later version, whether or not they support the claim. Version 1.2 does not yet include results from the challenge.
 
 Some judgement remains, in particular:
 
@@ -520,7 +507,7 @@ They were designed to stress the framework, not drawn from real organisations. R
 
 ### 9.5 Rules for future versions
 
-New components will be added only when a worked case, real use or a substantive review finding shows that the existing framework cannot reach a reliable decision without them. Each addition will cite the finding that justifies it. This rule has been applied to every change since the first draft (Annex G). Version 1.1 is the first revision to add requirements. It does so on the strength of public review findings and of a gap analysis against the published scope of ED-324, and the findings and gaps are stated in the change table so that readers can judge them.
+New components will be added only when a worked case, real use or a substantive review finding shows that the existing framework cannot reach a reliable decision without them. Each addition will cite the finding that justifies it. This rule has been applied to every change since the first draft (Annex G). Version 1.1 was the first revision to add requirements. It did so on the strength of public review findings and of a gap analysis against the published scope of ED-324, and the findings and gaps are stated in the change tables in Annex G so that readers can judge them. Version 1.2 adds no requirements.
 
 ## Annex A. Templates
 
@@ -610,6 +597,8 @@ All three examples are synthetic. They were chosen to stress different parts of 
 
 **Version 1.1 note: regression testing and handover.** The two requirements P6-06 and P7-07 apply at Tier 2 and above, so they apply to all three examples. In B1, the provider updates its model without notice and no reference test set exists, so P6-06 is Not Demonstrated and rated Significant for the refund capability. In B2, if the scoring service fails, analysts would have to review transactions without a score at volumes they have never handled, and this has never been exercised, so P7-07 is Not Demonstrated and rated Significant. In B3, if queue reordering is stopped, supervisors must order the job queue themselves, a task they have not done since the agent was introduced (the P7-02 finding), so P7-07 is Not Demonstrated and rated Significant. None of these changes a decision, because neither requirement is control-critical and each affected capability is already Not Ready.
 
+**Version 1.2 note: stop and restart plan.** P3-07 is control-critical and applies at Tier 2 and above. In B1, there is no stop plan: refunds already queued with the payment provider would still be paid after a stop, so P3-07 is Not Demonstrated and Critical for refunds and rescheduling (High). In B2, the auto-approve capability can be switched to hold-all, but nothing covers approvals already sent to the payments system in the current batch, so P3-07 is Partially Compliant: Critical for auto-approve (High) and Significant for hold-and-flag. In B3, stopping the agent does not withdraw purchase orders already sent to suppliers, so P3-07 is Partially Compliant: Critical for queue reordering (High), Significant for purchase orders (Medium) and Routine for schedule drafting (Low). None of these changes a decision, because each High capability is already Not Ready and a Significant finding allows Ready with Conditions.
+
 ### B1 InboxAgent: an ungoverned enterprise agent
 
 **System.** An agent reads incoming customer emails, retrieves account and order data, drafts replies, and can issue refunds and reschedule deliveries without human review. Ambiguous cases go to a human queue. It uses an external foundation model that the provider updates without notice. Monitoring covers uptime and latency only. No AI risk record exists. Changes go through standard software release with no behavioural review. No materiality threshold has been set.
@@ -652,7 +641,7 @@ Consequence Tier: Tier 2 (system has a High capability; harm is financial and re
 
 Consequence Tier: Tier 3 (regulated financial service, irreversible loss, limited override window).
 
-**Result.** In the original assessment, 21 of 34 requirements were Compliant. The organisation does most of this well. The findings that remained all sat at **seams between functions**:
+**Result.** In the original assessment, made under the 34-requirement draft that preceded version 1.0, 21 requirements were Compliant. The organisation does most of this well. The findings that remained all sat at **seams between functions**:
 
 | Requirement | Value | Criticality | Seam |
 |---|---|---|---|
@@ -733,15 +722,16 @@ The remaining dependency was that both assessors had to assign the same Capabili
 
 ### C.2 Independent test: the Two-Assessor Challenge
 
-The claim that two assessors reach the same decision from the same evidence can only be supported by independent people. The Two-Assessor Challenge, published with this framework, gives each participant one synthetic case to assess alone, using the decision rules in Section 7, and compares the submissions.
+Whether the rules lead independent assessors to the same decision from the same evidence can only be shown by independent people. The Two-Assessor Challenge, published with this framework, gives each participant one synthetic case to assess alone, using the decision rules in Section 7, and compares the submissions.
 
 | Measure | What counts as success |
 |---|---|
-| Capability Criticality (4.3) | At least 80% of participants assign the same criticality to each capability |
-| Finding criticality (7.3) | At least 80% agreement on the criticality of each finding that participants raise |
-| Decision per capability (7.4) | At least 80% of participants reach the same outcome for each capability |
+| Capability Criticality (4.3) | Krippendorff's alpha of at least 0.80 across participants, and at least 80% of participants assigning the same criticality to each capability |
+| Finding criticality (7.3) | Alpha of at least 0.80 on the criticality of findings that participants raise, with findings raised under the one-level rule reported separately |
+| Decision per capability (7.4) | Alpha of at least 0.80, and at least 80% of participants reaching the same outcome for each capability |
+| Serious disagreements | No capability where participants differ by two levels (Low against High, or Ready against Not Ready); each such case is reported and analysed |
 
-The 80% level is a working threshold chosen by the author for the first round, not a statistical standard. Where agreement falls short, the wording that caused the disagreement will be identified and revised, and the change will be recorded in Annex G with the result that justified it.
+Krippendorff's alpha corrects for agreement expected by chance and handles ordinal scales and missing data (Hayes and Krippendorff, 2007); 0.80 is the level commonly used for reliable coding. Percentage agreement is reported alongside because it is easier to read. Both thresholds were chosen by the author for the first round. One synthetic case cannot show consistency across sectors, so later rounds will use further cases. Where agreement falls short, the wording that caused the disagreement will be identified and revised, and the change will be recorded in Annex G with the result that justified it.
 
 ## Annex D. Mapping to ISO/IEC 42001, NIST AI RMF and the EU AI Act
 
@@ -752,14 +742,14 @@ This mapping is indicative. It shows where OAAF requirements support the operati
 | P1 Accountability and authority | 5 Leadership | Govern | 14 Human oversight; 17 Quality management system; 26 Deployer obligations |
 | P2 Context, hazards and risk | 6 Planning; 8 Operation | Map | 9 Risk management system |
 | P3 Operational boundaries | 8 Operation | Manage | 9 Risk management; 14 Human oversight |
-| P4 Continuous assurance | 9 Performance evaluation | Measure | 26 Deployer monitoring; 72 Post-market monitoring |
-| P5 Occurrence and learning | 10 Improvement | Manage | 72 Post-market monitoring; 73 Serious incident reporting |
+| P4 Continuous assurance | 9 Performance evaluation | Measure | 26 Deployer monitoring; feeds 72 Post-market monitoring (provider) |
+| P5 Occurrence and learning | 10 Improvement | Manage | 26 Deployer obligations; feeds 72 and 73 (provider) |
 | P6 Change assurance | 6 Planning; 8 Operation | Manage; Govern | 12 Record-keeping; 15 Accuracy, robustness and cybersecurity |
 | P7 Human and AI operation | 7 Support | Govern; Map | 14 Human oversight; 26 Deployer obligations |
 
-Four version 1.1 requirements map to specific provisions of Articles 14 and 15: P3-07 supports Article 14(4)(e), under which the person overseeing a high-risk system must be able to interrupt it so that it comes to a halt in a safe state, and P7-06 supports Article 14(4)(b) on awareness of automation bias. P6-06 supports Article 15 on accuracy and robustness throughout the lifecycle, and P7-07 supports Article 14(4)(d), under which the person overseeing a high-risk system must be able to decide not to use it.
+Four version 1.1 requirements map to specific provisions of Articles 14 and 15: P3-07 supports Article 14(4)(e), under which the person overseeing a high-risk system must be able to interrupt it so that it comes to a halt in a safe state, and P7-06 supports Article 14(4)(b) on awareness of automation bias. P6-06 supports Article 15 on accuracy and robustness throughout the lifecycle. P7-07 provides supporting evidence for Article 14(4)(d), under which the person overseeing a high-risk system must be able to decide not to use it or to disregard, override or reverse its output: people who can still do the task without the AI can exercise that choice in practice. P7-07 is not on its own evidence of compliance with that provision.
 
-EN 18286:2026 gives a presumption of conformity with Articles 11(1) and 17(1). The quality management system required by Article 17 includes the post-market monitoring system of Article 72, and OAAF records under P4, P5 and P6 can supply evidence for it. For aviation systems, Annex H relates OAAF to EUROCAE ED-324 / SAE ARP6983.
+OAAF is written mainly for the organisation that operates a system, which under the EU AI Act is usually the deployer. Its records support deployer obligations under Article 26, such as monitoring the operation of a high-risk system and acting on risks. Post-market monitoring (Article 72) and serious incident reporting (Article 73) are provider obligations: OAAF records can feed the provider's arrangements, but they do not satisfy those obligations by themselves. Where the operator is also the provider, EN 18286:2026, whose reference was published by Commission Implementing Decision (EU) 2026/2274, covers the quality management system of Article 17, including post-market monitoring processes, and OAAF records under P4, P5 and P6 can supply evidence for it. For aviation systems, Annex H relates OAAF to EUROCAE ED-324 / SAE ARP6983.
 
 Related standards that OAAF users may find relevant: ISO/IEC 23894 (AI risk management), ISO/IEC 42005 (AI system impact assessment), ISO/IEC TS 8200 (controllability of automated AI systems), ISO/IEC TR 5469 (functional safety and AI systems), ISO/IEC 5338 (AI system life cycle processes) and ISO/IEC 27090 (security threats to AI systems).
 
@@ -783,7 +773,7 @@ Specific concepts and how they were translated:
 | Accountable manager with real authority | Accountable owner with authority to initiate, plus a mechanism to execute (P1-05) | Split into initiate and execute, because AI ownership is often separated from infrastructure control |
 | Flight envelope and operating limits | Operational boundaries and control states (P3) | Applied to both model condition and service condition |
 | Degraded modes and contingency procedures | Control states S1 to S4 | Applied per capability rather than to the whole system |
-| Mandatory and voluntary occurrence reporting | Occurrence classification and investigation (P5) | Taxonomy adapted to AI behaviour, including the unsafe condition category |
+| Mandatory and voluntary occurrence reporting (in Europe, Regulation (EU) No 376/2014) | Occurrence classification and investigation (P5) | Taxonomy adapted to AI behaviour, including the unsafe condition category |
 | Management of change | Change assurance (P6) | Extended to changes made by external model providers without notice |
 | Return to service after maintenance or an event | Return-to-service process (P5-04) | Unchanged in principle |
 | Safety performance indicators and targets | Safety-relevant indicators, targets and trigger levels (P4) | Separated from general performance indicators |
@@ -838,6 +828,8 @@ What was deliberately *not* borrowed: certification by a single authority before
 
 ## Annex G. Development history
 
+### G.1 How the framework was developed
+
 Version 1.0 was developed between September and November 2026 through a sequence of drafts, each reviewed critically before the next was written. Version 1.1 was developed in December 2026 in three review stages, listed separately below; the stages were not published on their own. The review discipline was that nothing could be added without a specific finding to justify it.
 
 | Stage | What changed | Why |
@@ -855,13 +847,57 @@ Version 1.0 was developed between September and November 2026 through a sequence
 | Version 1.1, stage 2 | Effective acceptance (4.3, P7-06); stop authority reachability and last exercise (P1-05); stop and restart plan (P3-07); Annex H on ED-324 / ARP6983; standards and regulatory updates | Public review comments in December 2026 on approval that had become a formality, stop authority outside working hours, and actions that still take effect after a stop; ED-324 targeted for publication |
 | Version 1.1, stage 3 | Reference test set and regression testing (P6-06); reversion and handover to people (P7-07); P5-01, P7-02 and P1-04 widened; Annex A5 and A6; Annex H restructured around the scope boundary and operator responsibilities | Gap analysis against the published scope of the first issue of ED-324, which leaves human factors, in-service ownership and control of retrained models to the operator |
 
+### G.2 Changes in version 1.1 (December 2026)
+
+Version 1.1 is the first revision to change how OAAF works, not only how it is explained. It adds four requirements, tightens four and adds an annex relating OAAF to EUROCAE ED-324 / SAE ARP6983, the first aviation development assurance standard for machine learning. Following the rule in 9.5, each change cites the finding that justifies it. The changes were made in three review stages during December 2026, recorded in Annex G. The decision rules, control states and outcomes are unchanged.
+
+| Area | Change in version 1.1 | Finding that justifies it |
+|---|---|---|
+| Front matter, 1, 4.8, Annex C.2, 9.4 | AI-assistance statement; executive summary led by the three core ideas; explanation of how the tiers and numbers were set (4.8); independent test and success criterion (Annex C.2); tooling note (9.4). | Independent review of version 1.0 found the method's value hard to see quickly, the numbers unexplained and the reproducibility claim unproven. |
+| 4.3, Question 1 | Human acceptance counts only while it is shown to be effective (P7-06). Where it is not, the capability is rated as if no human accepts its output. | A reviewer who approves nearly every output in a few seconds is not a control, yet version 1.0 gave full credit for any positive act. |
+| P1-05 | Stop authority must be reachable, with the access needed, whenever the capability operates, and the date of the last exercise is recorded. | Naming who can stop a system says nothing about whether that person can be reached at 2 am, or whether the stop has been tried recently. |
+| P3-07 (new) ◆ | Stop and restart plan: queued and in-progress actions, actions in an unknown state, restart authority and evidence, exercised with work in the queue. | A stop is not instantaneous. Actions already queued can still take effect after the stop, and a timed-out action may or may not have happened. |
+| P7-06 (new) | Evidence that human acceptance of consequential outputs is effective. | As for 4.3 above. |
+| P6-06 (new) | Reference test set and regression testing for every new model version, including supplier updates. | The first issue of ED-324 covers only models frozen before entry into service, so every retraining is a new version. Version 1.0 required changes to be classified and re-assessed (P6-03, P6-04) but named no test that would show a new version is no worse than the one in service. |
+| P7-07 (new) | People expected to take over when a capability is restricted, stopped or unavailable can do the task without the AI, and the handover is defined and exercised. | Reliance on the AI was covered (P7-02) but not skill fade or the handover back to people, on which every stop plan and fallback depends. |
+| P7-02 | Trust calibration named; people who hold each role take part in the assessment. | A human factors assessment made without the people who use the tool misses how it is actually used. |
+| P5-01 | The reporting channel covers unexpected behaviour that has caused no harm. | Early signs of a machine learning problem are often odd but harmless outputs, which users notice and do not report because nothing went wrong. |
+| P1-04 | Evidence refers to the supplier model change clauses in Annex A5. | Contract terms for model changes were not defined. |
+| Annex A | New System Card and capability register fields for stop cover, last exercise, acceptance evidence, development assurance level, training data identity and reference test set; new A5 checklist of supplier model change clauses and A6 human factors assessment outline. | Supports P1-04, P1-05, P3-07, P6-06, P7-02, P7-06 and P7-07. |
+| Annex B | Notes on how the new requirements affect the three worked examples. | Shows the effect of the new rules on worked cases. |
+| Annex H (new) | Relationship to EUROCAE ED-324 / SAE ARP6983 and the EASA AI framework: scope boundary, responsibilities that remain with the operator, mapping, choosing first applications within the assurance ceiling, human factors, retraining and supplier changes, and a note for authorities. | ED-324 is targeted for publication on 31 December 2026 and leaves human factors, in-service ownership and control of retrained models to the operator. |
+| 2.6, Annex D, References | EN 18286:2026, ISO/IEC 27090:2026, EASA NPA 2025-07 and the FAA roadmap added; Annex D maps the new requirements to Articles 14 and 15 of the EU AI Act. | Developments since version 1.0. |
+| 4.7, 4.8, Section 6 | Requirement counts are now 9, 29 and 40 (previously 8, 25 and 36). | Result of the four new requirements. |
+| Section 9 | Updated to describe the current version; 9.5 widened to cover substantive review findings. | Section 9 described the framework as version 1.0. |
+
+**Effect on existing assessments.** An assessment made under version 1.0 remains valid except for these items: Question 1 for any capability where Question 2 is Yes and a human accepts the output; P1-05, P5-01 and P7-06 at every tier; and P3-07, P6-06, P7-02 and P7-07 at Tier 2 and above. P3-07 is control-critical; the other new requirements are not. Re-assessing those items brings an assessment up to version 1.1.
+
+### G.3 Changes in version 1.2 (January 2027)
+
+Version 1.2 responds to two independent reviews of version 1.1. It corrects regulatory references and the bibliography, states the validation position more precisely and adds clarifications. The decision rules, control states, requirement counts (9, 29 and 40) and outcomes are unchanged, so an assessment made under version 1.1 remains valid.
+
+| Area | Change in version 1.2 | Finding that justifies it |
+|---|---|---|
+| Front matter | Abstract and keywords added; change tables moved to this annex; ORCID iD and DOI added; contact by email replaced by the repository issues page. | The report had no abstract and buried the summary behind change tables. |
+| 1, 2.6, C.2, 9.1 | Reproducibility stated as a design objective, not a demonstrated property; the effect of the one-level raise in 7.3 noted. | Agreement between independent assessors has not yet been tested. |
+| 2.6 | Positioning against safety assurance cases, dynamic safety cases and human and automation research; contribution stated as the combination, not any single concept. | The related work cited only 2026 preprints. |
+| 4.4 | Note on Medium capabilities in Tier 1 systems. | Readers asked how a Tier 1 system can hold a capability where Question 2 is Yes. |
+| Section 6 | Control-critical status shown as a column in every requirement table, in addition to the ◆ marker. | The marker alone is lost by some text extraction and screen readers. |
+| P7-06 | Acceptance criteria defined and justified before the assessment; seeded-error tests run only in shadow mode, simulation or offline re-checks. | Seeded errors in live work can themselves cause harm, and criteria set after the fact cannot be tested. |
+| 8.4 | Compositional risk in agents noted. | Two low-rated tool actions can combine into a high-consequence outcome. |
+| Annex B | P3-07 rated in all three examples; legacy requirement count explained. | P3-07 had been left unrated. |
+| Annex C.2 | Krippendorff's alpha added beside percentage agreement; serious disagreements counted separately. | Simple agreement does not correct for chance. |
+| Annex D | EN 18286 linked to the quality management system of Article 17 only; P7-07 shown as supporting evidence for Article 14(4)(d); deployer and provider duties separated. | Over-precise mappings in version 1.1. |
+| Annex H | H.10 framed as the author's recommendations; scope kept conditional on the draft information. | Readers could take the note as a position of an authority or the working group. |
+| References | Titles, dates and identifiers corrected against primary sources; uncited items removed or cited; foundational references added. | Bibliography mismatches in version 1.1. |
+
 ## Annex H. Relationship to EUROCAE ED-324 / SAE ARP6983 and the EASA AI framework
 
 ### H.1 Status of the standard
 
 At 29 December 2026, EUROCAE lists ED-324, *Development and Assurance considerations for Aeronautical Systems and Equipment implemented with Machine Learning*, as a draft with a target publication date of 31 December 2026. It is developed jointly by EUROCAE WG-114 and SAE G-34, and is published by SAE as ARP6983. Companion reports on human factors (ER-43) and on information security concerns carry the same target date. Supporting information, use case considerations and a gap analysis for reinforcement learning are targeted for 30 June 2027.
 
-This annex is based on the scope as described publicly by the working group and by EASA, not on the final text. It will be reviewed once the standard is issued, and any difference from the published text will be corrected in the next version. As described, the first issue:
+This annex is based on the scope as described publicly by the working group and by EASA, not on the final text, and every statement about the standard's scope is conditional on that information. It builds on the earlier statement of concerns, EUROCAE ER-022 / SAE AIR6988. It will be reviewed once the standard is issued, and any difference from the published text will be corrected in the next version. As described, the first issue:
 
 - sets out a development assurance process for systems that implement machine learning, in the airborne (crewed and uncrewed) and ATM/ANS domains;
 - is limited to non-adaptive models trained by supervised learning, so models that are frozen before entry into service and do not keep learning in operation;
@@ -970,6 +1006,8 @@ EASA classifies AI applications by the type of human and AI interaction: Level 1
 
 ### H.10 Note for aviation authorities
 
+This note sets out the author's recommendations. It does not describe gaps acknowledged by EASA, EUROCAE, SAE or any national authority.
+
 Authorities will need a view on ED-324 / ARP6983: whether to accept it as a means of compliance, and what evidence to expect for the matters it leaves out. A national or regional position helps every provider and supplier under that authority, whether it is set in Europe, the Middle East, Asia-Pacific or elsewhere. Such a position could address:
 
 - acceptance of ED-324 / ARP6983, in full or with conditions, as a means of compliance for development assurance;
@@ -981,34 +1019,41 @@ OAAF is offered as one structured reference for the in-service part. Its require
 
 ## References
 
-1. Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). Official Journal of the European Union, 2024.
-2. Regulation (EU) 2026/1744 (Digital Omnibus on AI), amending Regulation (EU) 2024/1689. Official Journal of the European Union, L series, 24 July 2026. In force 27 July 2026.
-3. National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, 2023.
-4. Rao, A., Keller, A., Kalra, N., Steed, R., Kwegyir-Aggrey, K., Klyman, K., Staheli, D. and Bergman, A. *Challenges to the Monitoring of Deployed AI Systems*, NIST AI 800-4. Center for AI Standards and Innovation, March 2026. doi:10.6028/NIST.AI.800-4
-5. ISO/IEC 42001:2023 Information technology. Artificial intelligence. Management system.
-6. ISO/IEC 23894:2023 Information technology. Artificial intelligence. Guidance on risk management.
-7. ISO/IEC 42005:2025 Information technology. Artificial intelligence. AI system impact assessment.
-8. ISO/IEC 42006:2025 Information technology. Artificial intelligence. Requirements for bodies providing audit and certification of artificial intelligence management systems.
-9. ISO/IEC TS 8200:2024 Information technology. Artificial intelligence. Controllability of automated artificial intelligence systems.
-10. ISO/IEC TR 5469:2024 Artificial intelligence. Functional safety and AI systems.
-11. ICAO. *Annex 19 to the Convention on International Civil Aviation: Safety Management.*
-12. ICAO. *Doc 9859, Safety Management Manual.*
-13. Regulation (EU) No 376/2014 on the reporting, analysis and follow-up of occurrences in civil aviation.
-14. European Union Aviation Safety Agency. *EASA Concept Paper on Artificial Intelligence*, Proposed Issue 03, June 2026.
-15. Alsayed, K. A. *Operational AI Deployment Assurance: Governance-State Orchestration Under Threshold-Sensitive Deployment Conditions.* arXiv:2605.27827, May 2026.
-16. Cuneo, J., Chun, D. and Khanna, G. *AI-GRACE: A Use-Case Operationalization Framework for Agentic AI.* arXiv:2609.21192, 2026.
-17. Sure, R. W. *CAGE-1: Control, Assurance, and Governance Evaluation for Enterprise Agentic AI.* arXiv:2607.03510, July 2026.
-18. Solozobov, O. *Decision Evidence Maturity Model for Agentic AI: A Property-Level Method Specification.* arXiv:2605.04093, 2026.
-19. Clark, A. *AI as an Aviation Safety Decision Maker.* Zenodo, August 2026. Record 22156499.
-20. EUROCAE ED-324 / SAE ARP6983. *Development and Assurance considerations for Aeronautical Systems and Equipment implemented with Machine Learning.* Draft at 29 December 2026; target publication 31 December 2026.
-21. EUROCAE ER-43. *Assessment of Human Factors concerns for the development of safety-related AI-based Systems in Aviation.* Draft; target publication 31 December 2026.
-22. EUROCAE ER-022 / SAE AIR6988. *Artificial Intelligence in Aeronautical Systems: Statement of Concerns.* 2020 (EUROCAE), 2021 (SAE).
-23. European Union Aviation Safety Agency. *EASA Concept Paper: Guidance for Level 1 and 2 machine learning applications*, Issue 02, March 2024.
-24. European Union Aviation Safety Agency. *NPA 2025-07* (RMT.0742), first regulatory proposal on AI trustworthiness, 2025.
-25. Federal Aviation Administration. *Roadmap for Artificial Intelligence Safety Assurance*, 2024.
-26. EN 18286:2026 Artificial intelligence. Quality management system. Cited by Commission Implementing Decision (EU) 2026/2274.
-27. ISO/IEC 27090:2026. Guidance on security threats to artificial intelligence systems.
-28. EUROCAE (WG-114). *Assessment of Information Security concerns for the development of AI-based Systems in Aviation.* Draft; target publication 31 December 2026.
+1. Regulation (EU) 2024/1689 of the European Parliament and of the Council laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). Official Journal of the European Union, L series, 12 July 2024.
+2. Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI). Official Journal of the European Union, L series, 24 July 2026.
+3. Commission Implementing Decision (EU) 2026/2274 of 12 October 2026 on the harmonised standards for high-risk AI systems drafted in support of Regulation (EU) 2024/1689. Official Journal of the European Union, L series, 14 October 2026.
+4. EN 18286:2026 Artificial intelligence. Quality management system for EU AI Act regulatory purposes. CEN and CENELEC, 2026.
+5. National Institute of Standards and Technology. *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1, 2023. doi:10.6028/NIST.AI.100-1
+6. Rao, A., Keller, A., Kalra, N., Steed, R., Kwegyir-Aggrey, K., Klyman, K., Staheli, D. and Bergman, A. *Challenges to the Monitoring of Deployed AI Systems*, NIST AI 800-4. Center for AI Standards and Innovation, 6 March 2026. doi:10.6028/NIST.AI.800-4
+7. ISO/IEC 42001:2023 Information technology. Artificial intelligence. Management system.
+8. ISO/IEC 23894:2023 Information technology. Artificial intelligence. Guidance on risk management.
+9. ISO/IEC 42005:2025 Information technology. Artificial intelligence. AI system impact assessment.
+10. ISO/IEC TS 8200:2024 Information technology. Artificial intelligence. Controllability of automated artificial intelligence systems.
+11. ISO/IEC TR 5469:2024 Artificial intelligence. Functional safety and AI systems.
+12. ISO/IEC 5338:2023 Information technology. Artificial intelligence. AI system life cycle processes.
+13. ISO/IEC 27090:2026 Cybersecurity. Artificial intelligence (AI). Addressing security threats and compromises to AI systems. Edition 1, October 2026.
+14. ICAO. *Annex 19 to the Convention on International Civil Aviation: Safety Management.* Second edition, July 2016.
+15. ICAO. *Doc 9859, Safety Management Manual.* Fourth edition, 2018.
+16. Regulation (EU) No 376/2014 of the European Parliament and of the Council on the reporting, analysis and follow-up of occurrences in civil aviation.
+17. European Union Aviation Safety Agency. *EASA Concept Paper: Guidance for Level 1 and 2 machine learning applications*, Issue 02, March 2024.
+18. European Union Aviation Safety Agency. *EASA Concept Paper on Artificial Intelligence*, Proposed Issue 03, June 2026.
+19. European Union Aviation Safety Agency. *NPA 2025-07* (RMT.0742), first regulatory proposal on AI trustworthiness, 2025.
+20. Federal Aviation Administration. *Roadmap for Artificial Intelligence Safety Assurance*, 2024.
+21. EUROCAE ED-324 / SAE ARP6983. *Development and Assurance considerations for Aeronautical Systems and Equipment implemented with Machine Learning.* Draft at the date of this version; target publication 31 December 2026.
+22. EUROCAE ER-43. *Assessment of Human Factors concerns for the development of safety-related AI-based Systems in Aviation.* Draft; target publication 31 December 2026.
+23. EUROCAE (WG-114). *Assessment of Information Security concerns for the development of AI-based Systems in Aviation.* Draft; target publication 31 December 2026.
+24. EUROCAE ER-022 / SAE AIR6988. *Artificial Intelligence in Aeronautical Systems: Statement of Concerns.* 2020 (EUROCAE), 2021 (SAE).
+25. Hawkins, R., Paterson, C., Picardi, C., Jia, Y., Calinescu, R. and Habli, I. *Guidance on the Assurance of Machine Learning in Autonomous Systems (AMLAS).* arXiv:2102.01564, February 2021.
+26. Denney, E., Pai, G. and Habli, I. Dynamic safety cases for through-life safety assurance. *2015 IEEE/ACM 37th IEEE International Conference on Software Engineering*, pp. 587-590, 2015. doi:10.1109/ICSE.2015.199
+27. Bainbridge, L. Ironies of automation. *Automatica*, 19(6), pp. 775-779, 1983. doi:10.1016/0005-1098(83)90046-8
+28. Parasuraman, R. and Riley, V. Humans and automation: use, misuse, disuse, abuse. *Human Factors*, 39(2), pp. 230-253, 1997. doi:10.1518/001872097778543886
+29. Lee, J. D. and See, K. A. Trust in automation: designing for appropriate reliance. *Human Factors*, 46(1), pp. 50-80, 2004. doi:10.1518/hfes.46.1.50_30392
+30. Hayes, A. F. and Krippendorff, K. Answering the call for a standard reliability measure for coding data. *Communication Methods and Measures*, 1(1), pp. 77-89, 2007. doi:10.1080/19312450709336664
+31. Alsayed, K. A. *Operational AI Deployment Assurance: Governance-State Orchestration Under Threshold-Sensitive Deployment Conditions. A Governance Framework for High-Stakes AI Systems.* arXiv:2605.27827, May 2026.
+32. Cuneo, J., Chun, D. and Khanna, G. *AI-GRACE: A Use-Case Operationalization Framework for Agentic AI: From Organizational Objectives and Obligations to Deployment Capabilities and Architecture.* arXiv:2609.21192, September 2026.
+33. Sure, R. W. *CAGE-1: Control, Assurance, and Governance Evaluation for Enterprise Agentic AI.* arXiv:2607.03510, July 2026.
+34. Solozobov, O. *Decision Evidence Maturity Model for Agentic AI: A Property-Level Method Specification.* arXiv:2605.04093, April 2026.
+35. Clark, A. AI as an aviation safety decision maker. *ASX Research Journal and Database*, August 2026. doi:10.5281/zenodo.22156499
 
 ## About the author
 
@@ -1016,4 +1061,4 @@ Armend Verbovci is an air navigation services professional with more than twenty
 
 His interest is in the practical transfer of safety management from industries that have operated high-consequence systems for decades into AI, where the same questions are now being asked: who is accountable, how would we know, and what happens next.
 
-Contact: armend.verbovci@gmail.com  
+ORCID: 0009-0007-7664-5234. Feedback: github.com/armendverbovci/OAAF.  

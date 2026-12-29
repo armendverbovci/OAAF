@@ -4,12 +4,12 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24352951.svg)](https://doi.org/10.5281/zenodo.24352951)
 
-Version 1.1, December 2026 · Author: Armend Verbovci · Licence: [CC BY 4.0](LICENSE) (free to use and adapt, including commercially, with credit)
+Version 1.2, January 2027 · Author: Armend Verbovci · Licence: [CC BY 4.0](LICENSE) (free to use and adapt, including commercially, with credit)
 
 | Read | Use | Automate |
 |---|---|---|
 | [Full framework (web)](FRAMEWORK.md) | **[Online assessment tool](tool/)** | [AI assistant skill](skills/oaaf-assessment/SKILL.md) |
-| [Framework (PDF)](downloads/OAAF_v1.1.pdf) | [Assessment workbook (Excel, v1.0 list)](downloads/OAAF_v1.0_Assessment_Workbook.xlsx) | [MCP server for AI assistants](mcp/) |
+| [Framework (PDF)](downloads/OAAF_v1.2.pdf) | [Assessment workbook (Excel, v1.0 list)](downloads/OAAF_v1.0_Assessment_Workbook.xlsx) | [MCP server for AI assistants](mcp/) |
 | [Introduction to OAAF (article)](blog/introducing-oaaf.md) | [Quick start for simple systems](#quick-start-one-afternoon) | [Machine-readable rules (oaaf.json)](oaaf.json) |
 | [Frequently asked questions](FAQ.md) | [Worked examples](FRAMEWORK.md#annex-b-worked-examples) | [Decision script](skills/oaaf-assessment/scripts/oaaf_decide.py) |
 
@@ -78,16 +78,16 @@ OAAF does not replace ISO/IEC 42001, the NIST AI Risk Management Framework or th
 
 ## Status and limitations
 
-Version 1.1 is a published method for use and comment. The worked examples are synthetic, and the decision rules have been checked by design rather than by independent assessors on a real system. Section 9 of the framework sets out the limitations in full. Results from real use, especially two people assessing the same system independently, are the most useful feedback. You can [report real use](https://github.com/armendverbovci/OAAF/issues/new?template=real-use-report.yml) or take the [Two-Assessor Challenge](challenge/).
+Version 1.2 is a published method for use and comment. The worked examples are synthetic, and the decision rules have been checked only by the author. The rules are intended to make assessors' decisions consistent, but agreement between independent assessors has not yet been tested. Section 9 of the framework sets out the limitations in full. Results from real use, especially two people assessing the same system independently, are the most useful feedback. You can [report real use](https://github.com/armendverbovci/OAAF/issues/new?template=real-use-report.yml) or take the [Two-Assessor Challenge](challenge/).
 
 ## Cite
 
-Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.25765259
+Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.2.* Zenodo. https://doi.org/10.5281/zenodo.24352951 (this DOI covers all versions and resolves to the latest)
 
-See also [CITATION.cff](CITATION.cff). Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
+A [publication page](publication/) with the abstract, references and PDF is provided for scholarly indexing. See also [CITATION.cff](CITATION.cff). Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Contact
 
-Comments, corrections and results from real use: armendverbovci@gmail.com, or open an issue in this repository.
+Comments, corrections and results from real use: please [open an issue](https://github.com/armendverbovci/OAAF/issues) in this repository. Author ORCID iD: [0009-0007-7664-5234](https://orcid.org/0009-0007-7664-5234).
 
 *Developed independently, in a personal capacity, from public standards and published literature. It does not represent the views of any employer, client or regulator.*

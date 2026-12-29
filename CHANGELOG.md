@@ -1,6 +1,22 @@
 # Changelog
 
-All notable changes to the Operational AI Assurance Framework (OAAF). The full change table is at the start of the framework, and the development history is in Annex G.
+All notable changes to the Operational AI Assurance Framework (OAAF). The full change tables and the development history are in Annex G of the framework.
+
+## Version 1.2, January 2027
+
+Corrections and clarifications after two independent reviews. The decision rules, control states, requirement counts (9, 29 and 40) and outcomes are unchanged, so an assessment made under version 1.1 remains valid.
+
+- **Front matter:** abstract and keywords; change tables moved to Annex G; ORCID iD and DOI in the citation; feedback through the repository issues page.
+- **Validation wording:** consistency between assessors is stated as a design objective that has not yet been tested; the one-level raise in 7.3 is recorded separately in the challenge.
+- **Positioning (2.6):** related to safety assurance cases (AMLAS), dynamic safety cases and human and automation research.
+- **Clarifications:** Medium capabilities in Tier 1 systems (4.4); seeded-error tests for P7-06 run only in shadow mode, simulation or offline, with criteria set before the assessment; compositional risk in agents (8.4).
+- **Section 6:** control-critical status shown as a Yes or No column as well as the ◆ marker, for accessibility.
+- **Annex B:** P3-07 rated in all three worked examples (no decision changes).
+- **Annex C.2:** Krippendorff's alpha of at least 0.80 alongside percentage agreement; serious disagreements counted separately.
+- **Annex D:** EN 18286 linked to Article 17 only; P7-07 shown as supporting evidence for Article 14(4)(d); deployer (Article 26) and provider (Articles 72 and 73) duties separated.
+- **Annex H:** H.10 framed as the author's recommendations.
+- **References:** every reference checked against its primary source; titles and dates corrected; foundational references added.
+- **Files:** FRAMEWORK.md, the PDF, oaaf.json, the online tool, the AI assistant skill and the MCP server follow version 1.2. The assessment workbook still lists the version 1.0 requirements.
 
 ## Version 1.1, 29 December 2026
 

@@ -1,6 +1,6 @@
 # Challenge case: ClaimPilot
 
-*A synthetic case for the [OAAF Two-Assessor Challenge](README.md). It does not describe any real organisation. Assess it with OAAF v1.0, using only what is written here. Where the case is silent, treat the point as not evidenced.*
+*A synthetic case for the [OAAF Two-Assessor Challenge](README.md). It does not describe any real organisation. Assess it with the current version of OAAF (1.2), using only what is written here. Where the case is silent, treat the point as not evidenced.*
 
 ## 1. The organisation and the system
 

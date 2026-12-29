@@ -29,7 +29,7 @@ The last one matters most. The framework accepts that assessors will sometimes d
 
 - You get hands-on practice with a structured method for in-service AI assurance, using a realistic agent case.
 - Every result goes into the evidence behind the next version. Where the rules fail to bring assessors together, they will be changed, and the change will cite the results that justified it (Section 9.5).
-- Contributors who wish to be named will be credited in OAAF version 1.1.
+- Contributors who wish to be named will be credited in a later version of OAAF.
 
 ## Results so far
 
@@ -45,4 +45,4 @@ No submissions yet. This page will be updated as results arrive.
 - Do not look at other people's submissions in the issue tracker before you submit your own.
 - The author's own reference assessment will be published only after round 1 closes, so it does not anchor anyone.
 
-*OAAF v1.0 by Armend Verbovci, CC BY 4.0. [DOI 10.5281/zenodo.24352952](https://doi.org/10.5281/zenodo.24352952). The case is entirely synthetic and does not describe any real organisation.*
+*OAAF by Armend Verbovci, CC BY 4.0. [DOI 10.5281/zenodo.24352951](https://doi.org/10.5281/zenodo.24352951). The case is entirely synthetic and does not describe any real organisation.*

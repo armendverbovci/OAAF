@@ -436,7 +436,7 @@ What OAAF needs most is real use. If you apply it to a system, I'd like to hear 
 
 The most valuable result anyone could share is two independent assessors applying it to the same system and comparing their answers. To make that easy, I've set up the [Two-Assessor Challenge](../challenge/): a synthetic AI agent case, about 20 minutes of reading, that you assess on your own and submit. Every result goes into version 1.1.
 
-Comments and corrections are welcome by email at armend.verbovci@gmail.com. Later versions will be published under the same record.
+Comments and corrections are welcome through the [issues page](https://github.com/armendverbovci/OAAF/issues) of the repository. Later versions will be published under the same record.
 
 If you use or build on OAAF, please cite it as:
 
