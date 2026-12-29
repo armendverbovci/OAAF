@@ -2,7 +2,7 @@
 
 **OAAF is a free, sector-neutral method for deciding, on evidence, whether a deployed AI system or AI agent should keep operating, be restricted, or be stopped. It is adapted from aviation safety management.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24352952.svg)](https://doi.org/10.5281/zenodo.24352952)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24352951.svg)](https://doi.org/10.5281/zenodo.24352951)
 
 Version 1.1, December 2026 · Author: Armend Verbovci · Licence: [CC BY 4.0](LICENSE) (free to use and adapt, including commercially, with credit)
 
@@ -82,7 +82,7 @@ Version 1.1 is a published method for use and comment. The worked examples are s
 
 ## Cite
 
-Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.24352952
+Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.25765259
 
 See also [CITATION.cff](CITATION.cff). Changes between versions are listed in [CHANGELOG.md](CHANGELOG.md).
 

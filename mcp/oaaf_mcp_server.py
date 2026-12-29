@@ -11,7 +11,7 @@ Config example (Claude Desktop and similar clients):
                              "args": ["/path/to/OAAF/mcp/oaaf_mcp_server.py"]}}}
 
 Licence: CC BY 4.0. Operational AI Assurance Framework (OAAF), Armend Verbovci.
-DOI: https://doi.org/10.5281/zenodo.24352952
+DOI: https://doi.org/10.5281/zenodo.24352951
 """
 import json
 import os
@@ -24,7 +24,7 @@ import oaaf_decide  # noqa: E402
 PROTOCOL_VERSION = "2025-06-18"
 FRAMEWORK = oaaf_decide.load_framework(os.path.join(HERE, "..", "oaaf.json"))
 REQS = {r["id"]: r for r in FRAMEWORK["requirements"]}
-CITATION = "Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.1. Zenodo. https://doi.org/10.5281/zenodo.24352952"
+CITATION = "Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.1. Zenodo. https://doi.org/10.5281/zenodo.24352951"
 
 TOOLS = [
     {

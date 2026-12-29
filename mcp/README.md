@@ -36,4 +36,4 @@ The server loads `oaaf.json` and the decision script from the same repository, s
 
 ## Licence
 
-CC BY 4.0. If you use OAAF, please credit it: Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.24352952
+CC BY 4.0. If you use OAAF, please credit it: Verbovci, A. (2026). *Operational AI Assurance Framework (OAAF), Version 1.1.* Zenodo. https://doi.org/10.5281/zenodo.24352951

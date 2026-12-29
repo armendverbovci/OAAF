@@ -8,8 +8,16 @@ authors:
   - family-names: Verbovci
     given-names: Armend
     email: armendverbovci@gmail.com
+    orcid: "https://orcid.org/0009-0007-7664-5234"
 license: CC-BY-4.0
-doi: 10.5281/zenodo.24352952
+doi: 10.5281/zenodo.25765259
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24352951
+    description: Concept DOI for all versions (resolves to the latest)
+  - type: doi
+    value: 10.5281/zenodo.25765259
+    description: Version 1.1
 repository-code: "https://github.com/armendverbovci/OAAF"
 url: "https://armendverbovci.github.io/OAAF/"
 abstract: >-
@@ -43,9 +51,10 @@ preferred-citation:
   authors:
     - family-names: Verbovci
       given-names: Armend
+      orcid: "https://orcid.org/0009-0007-7664-5234"
   year: 2026
   month: 12
-  doi: 10.5281/zenodo.24352952
+  doi: 10.5281/zenodo.25765259
   publisher:
     name: Zenodo
   license: CC-BY-4.0
