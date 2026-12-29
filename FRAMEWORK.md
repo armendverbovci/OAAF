@@ -1057,7 +1057,7 @@ OAAF is offered as one structured reference for the in-service part. Its require
 
 ## About the author
 
-Armend Verbovci is an air navigation services professional with more than twenty years in aviation. He spent ten years as a tower and approach rated air traffic controller, and more than a decade leading safety, quality and compliance functions for air navigation service providers in Europe and the Middle East, including serving as a regulatory safety postholder, developing safety cases for airspace and system changes, and directing more than 400 safety investigations. He holds an MSc in Aviation Safety from Florida Institute of Technology and an IATA Diploma in ANSP Management. He also holds a BSc in IT Management and completed Microsoft (MCSE) and Cisco (CCNA) systems engineering training.
+Armend Verbovci is an air navigation services professional with more than twenty years in aviation. He spent ten years as a tower and approach rated air traffic controller, and more than a decade leading safety, quality and compliance functions for air navigation service providers in Europe and the Middle East, including serving as a regulatory safety postholder, developing safety cases for airspace and system changes, and directing more than 400 safety investigations. He holds an MSc in Aviation Safety from Florida Institute of Technology and an IATA Diploma in ANSP Management. He also holds a BSc in IT Management.
 
 His interest is in the practical transfer of safety management from industries that have operated high-consequence systems for decades into AI, where the same questions are now being asked: who is accountable, how would we know, and what happens next.
 
