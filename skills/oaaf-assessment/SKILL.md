@@ -85,7 +85,7 @@ Give the person:
 4. What remains unassessed.
 5. When to reassess: at least every 12 months, after any behavioural change or provider model update, and before returning any stopped capability to service.
 
-Offer the companion spreadsheet (OAAF Assessment Workbook, which still follows the v1.0 requirement list) if they want to keep records outside the conversation.
+Offer the companion spreadsheet (OAAF Assessment Workbook, version 1.2) if they want to keep records outside the conversation.
 
 ## Notes
 

@@ -16,7 +16,7 @@ Corrections and clarifications after two independent reviews. The decision rules
 - **Annex D:** EN 18286 linked to Article 17 only; P7-07 shown as supporting evidence for Article 14(4)(d); deployer (Article 26) and provider (Articles 72 and 73) duties separated.
 - **Annex H:** H.10 framed as the author's recommendations.
 - **References:** every reference checked against its primary source; titles and dates corrected; foundational references added.
-- **Files:** FRAMEWORK.md, the PDF, oaaf.json, the online tool, the AI assistant skill and the MCP server follow version 1.2. The assessment workbook still lists the version 1.0 requirements.
+- **Files:** FRAMEWORK.md, the PDF, oaaf.json, the online tool, the AI assistant skill, the MCP server and the assessment workbook follow version 1.2. The Two-Assessor Challenge case has new notes so that every version 1.2 requirement can be assessed, and the two articles are marked as written for version 1.0.
 
 ## Version 1.1, 29 December 2026
 

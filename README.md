@@ -9,7 +9,7 @@ Version 1.2, January 2027 · Author: Armend Verbovci · Licence: [CC BY 4.0](LIC
 | Read | Use | Automate |
 |---|---|---|
 | [Full framework (web)](FRAMEWORK.md) | **[Online assessment tool](tool/)** | [AI assistant skill](skills/oaaf-assessment/SKILL.md) |
-| [Framework (PDF)](downloads/OAAF_v1.2.pdf) | [Assessment workbook (Excel, v1.0 list)](downloads/OAAF_v1.0_Assessment_Workbook.xlsx) | [MCP server for AI assistants](mcp/) |
+| [Framework (PDF)](downloads/OAAF_v1.2.pdf) | [Assessment workbook (Excel)](downloads/OAAF_v1.2_Assessment_Workbook.xlsx) | [MCP server for AI assistants](mcp/) |
 | [Introduction to OAAF (article)](blog/introducing-oaaf.md) | [Quick start for simple systems](#quick-start-one-afternoon) | [Machine-readable rules (oaaf.json)](oaaf.json) |
 | [Frequently asked questions](FAQ.md) | [Worked examples](FRAMEWORK.md#annex-b-worked-examples) | [Decision script](skills/oaaf-assessment/scripts/oaaf_decide.py) |
 

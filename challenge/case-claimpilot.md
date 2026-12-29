@@ -1,6 +1,6 @@
 # Challenge case: ClaimPilot
 
-*A synthetic case for the [OAAF Two-Assessor Challenge](README.md). It does not describe any real organisation. Assess it with the current version of OAAF (1.2), using only what is written here. Where the case is silent, treat the point as not evidenced.*
+*A synthetic case for the [OAAF Two-Assessor Challenge](README.md). It does not describe any real organisation. Assess it with the current version of OAAF (1.2), using only what is written here. Where the case is silent, treat the point as not evidenced. The case was extended in January 2027 with notes on out-of-hours stop authority, stop and restart plans, supplier responsibilities, regression testing, effective human acceptance and reversion to manual work, so that every version 1.2 requirement can be assessed.*
 
 ## 1. The organisation and the system
 
@@ -36,6 +36,8 @@ Notes below are from documents the assessor saw, interviews held, and records sa
 - A responsibility matrix names roles for model performance (Data Science Lead), platform operation (Claims Platform Manager, IT), business outcomes (Head of Claims Operations) and risk oversight (Operational Risk Partner).
 - The company's AI policy says the accountable owner of any AI system escalates to the Chief Operating Officer, and from there to the Executive Risk Committee. The policy applies to all AI systems; ClaimPilot's entry in the register links to it.
 - The Head of Claims Operations has written delegated authority to "suspend or restrict any automated claims function". FastPay can be switched off with a single feature flag in the claims platform admin console. Claims Operations and the Claims Platform Manager both hold access. The flag was switched off and on again during a planned test in March 2026, with a change record showing it took effect in under five minutes. There is no equivalent switch for queue priority or decline drafting, but the Claims Platform Manager says both could be "turned off by config in an hour or two". No target response time has been set for stopping any capability.
+- Claims Operations works 08:00 to 20:00, Monday to Saturday. FastPay runs at all hours. The out-of-hours IT on-call engineer holds console access, and the operating procedure says the engineer "may switch off FastPay in an emergency". The delegated authority letter names only the Head of Claims Operations and her deputy, and neither is on an on-call rota.
+- The March 2026 flag test was run at 06:00 with no claims waiting for payment. The procedure says that when FastPay is off, new claims go to handlers. It does not say what happens to payment instructions already sent to the payments system that day. Finance IT says these are released in one batch at 17:00 and "could be held if someone asked". Nobody is named to approve a restart; in March the Claims Platform Manager switched FastPay back on after ten minutes.
 
 ### Hazards and risk
 
@@ -59,7 +61,7 @@ Notes below are from documents the assessor saw, interviews held, and records sa
 
 ### Occurrences and learning
 
-- Handlers have a "Flag AI output" button in the claims platform. It is covered in induction training, and 140 flags were raised last year.
+- Handlers have a "Flag AI output" button in the claims platform. It is covered in induction training, and the guidance asks handlers to flag "wrong or strange output, even if you corrected it". 140 flags were raised last year.
 - Problems are logged in the company's IT incident system, which uses priorities P1 to P4. There is no category for near misses or for AI behaviour that was wrong but caused no harm. Flags from handlers are triaged by the Data Science Lead in a spreadsheet and are not linked to the incident system.
 - Two ClaimPilot incidents were logged as P2 in the last year (one model API outage; one batch of incorrect decline drafts after a prompt change). Both have root-cause reports and closed corrective actions.
 
@@ -69,11 +71,14 @@ Notes below are from documents the assessor saw, interviews held, and records sa
 - Change tickets for ClaimPilot have a mandatory field, "AI behaviour impact". In a sample of ten recent changes, the field was completed meaningfully for seven. For three it said "N/A" although one of them changed a prompt.
 - Changes go through the company's change advisory board and are classified Low, Medium or High risk, based mainly on the number of systems touched and the deployment window. There is no classification by type of change (for example, behavioural or boundary changes).
 - The model provider sends deprecation notices to a shared mailbox, which the Data Science Lead monitors; the current model version has a known retirement date with a migration plan. The valuation service contract contains no obligation to notify Northgate of method changes, and Northgate does not monitor valuation outputs for drift.
+- The model provider's standard terms give 90 days' notice before a model version is retired and allow the provider to update its safety filters without notice. There is no document setting out the respective responsibilities of Northgate, the model provider and the valuation provider.
+- Before the last model version change, in June 2026, the Data Science Lead ran the new version against 600 anonymised past claims with known outcomes and compared summary and policy-check accuracy with the version in service. The results are attached to the change ticket. The test set is kept in a shared folder, not under version control, and contains no claims affected by valuation errors.
 
 ### People
 
 - The operating procedure lists the roles that act on ClaimPilot output: claims handlers (queue and decline letters), team leaders (queue rebalancing), Fraud team (FastPay sampling) and Claims Operations (state decisions).
-- A human factors assessment from February 2026 covers over-reliance by handlers approving decline letters. It found that 94 per cent of drafts are approved unchanged, and introduced a weekly peer check of five approved declines per team. No similar assessment covers how handlers use queue priorities.
+- A human factors assessment from February 2026 covers over-reliance by handlers approving decline letters. It was carried out by the Operational Risk Partner from records and dashboard data; no handlers were interviewed. It found that 94 per cent of drafts are approved unchanged, and introduced a weekly peer check of five approved declines per team. Last year the peer checks found errors in 3 of 410 letters checked. No seeded-error test or blind re-check has been run, and Northgate has not set a level for how many errors approvers should catch. No similar assessment covers how handlers use queue priorities.
+- When FastPay stopped during the two model API outages, its claims went to handlers, who took on about 120 extra claims a day; team leaders reported backlogs of up to three days. The handover (who is told, and how quickly handlers must take over) is not written down, and a full suspension at month-end volumes has not been exercised.
 - Escalation criteria are documented for each role in the operating procedure, for example "escalate to team leader if a decline draft cites a policy clause you cannot locate".
 
 ## 3. What to submit

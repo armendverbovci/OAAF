@@ -3,6 +3,8 @@ title: "Should this AI system still be running? Introducing OAAF"
 description: "A long introduction to the Operational AI Assurance Framework: why pre-deployment testing is not enough, the two-question test, control states, the 36 requirements, the decision rules and three worked examples."
 ---
 
+*Written for OAAF version 1.0 (November 2026). Requirement counts and some details have changed since. The [current framework](../FRAMEWORK.md) and the [changelog](../CHANGELOG.md) have the latest version.*
+
 # Should this AI system still be running?
 
 **Introducing the Operational AI Assurance Framework (OAAF)**

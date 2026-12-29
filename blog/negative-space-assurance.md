@@ -3,6 +3,8 @@ title: "Negative-space assurance: the AI decisions nobody reviews"
 description: "Most oversight of AI systems follows what the system flags. The riskiest path is often the one it quietly lets through. A short essay on negative-space assurance, and how to check for it in an afternoon."
 ---
 
+*Written for OAAF version 1.0 (November 2026). Requirement counts and some details have changed since. The [current framework](../FRAMEWORK.md) and the [changelog](../CHANGELOG.md) have the latest version.*
+
 # Negative-space assurance: the AI decisions nobody reviews
 
 *Armend Verbovci, November 2026*
