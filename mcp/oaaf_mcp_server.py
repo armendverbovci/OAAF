@@ -3,7 +3,7 @@
 
 A Model Context Protocol (MCP) server over stdio, using only the Python standard
 library. It lets any MCP-capable assistant rate capabilities, look up which
-requirements apply, and apply the OAAF v1.1 decision rules deterministically.
+requirements apply, and apply the OAAF v1.2 decision rules deterministically.
 
 Run:   python3 mcp/oaaf_mcp_server.py
 Config example (Claude Desktop and similar clients):
@@ -24,7 +24,7 @@ import oaaf_decide  # noqa: E402
 PROTOCOL_VERSION = "2025-06-18"
 FRAMEWORK = oaaf_decide.load_framework(os.path.join(HERE, "..", "oaaf.json"))
 REQS = {r["id"]: r for r in FRAMEWORK["requirements"]}
-CITATION = "Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.1. Zenodo. https://doi.org/10.5281/zenodo.24352951"
+CITATION = "Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.2. Zenodo. https://doi.org/10.5281/zenodo.24352951"
 
 TOOLS = [
     {
@@ -71,7 +71,7 @@ TOOLS = [
     },
     {
         "name": "oaaf_decide",
-        "description": "Apply the OAAF v1.1 decision rules (Sections 4.3, 4.4, 7.3, 7.4) to an assessment and return the "
+        "description": "Apply the OAAF v1.2 decision rules (Sections 4.3, 4.4, 7.3, 7.4) to an assessment and return the "
                        "effective tier, findings with derived criticality, and a decision per capability (Ready, Ready with "
                        "Conditions, Not Ready). Same input always gives the same result. Values per requirement: Compliant, "
                        "Partially Compliant or Not Demonstrated.",

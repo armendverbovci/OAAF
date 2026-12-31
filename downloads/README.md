@@ -2,9 +2,11 @@
 
 | File | What it is |
 |---|---|
-| [OAAF_v1.1.pdf](OAAF_v1.1.pdf) | The framework, version 1.1, formatted for reading and printing |
+| [OAAF_v1.2.pdf](OAAF_v1.2.pdf) | The framework, version 1.2, formatted for reading and printing |
+| [OAAF_v1.1.pdf](OAAF_v1.1.pdf) | Version 1.1, kept for reference |
 | [OAAF_v1.0.pdf](OAAF_v1.0.pdf) | Version 1.0, kept for reference |
-| [OAAF_v1.0_Assessment_Workbook.xlsx](OAAF_v1.0_Assessment_Workbook.xlsx) | Spreadsheet with the System Card, capability register, requirements checklist, findings register and decision record, with the rules built in |
+| [OAAF_v1.2_Assessment_Workbook.xlsx](OAAF_v1.2_Assessment_Workbook.xlsx) | Spreadsheet with the System Card, capability register, requirements checklist, findings register and decision record, with the rules built in |
+| [OAAF_v1.0_Assessment_Workbook.xlsx](OAAF_v1.0_Assessment_Workbook.xlsx) | Version 1.0 workbook (36 requirements), kept for reference |
 | [oaaf-assessment-skill.zip](oaaf-assessment-skill.zip) | The AI assistant skill, zipped for uploading to assistants that accept skills |
 
 All files are licensed under CC BY 4.0. Back to the [overview](../README.md).

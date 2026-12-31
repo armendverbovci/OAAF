@@ -1,22 +1,22 @@
 ---
 name: oaaf-assessment
-description: Assess whether a deployed AI system or AI agent should keep operating, be restricted or be stopped, using the Operational AI Assurance Framework (OAAF v1.0). Use when someone needs to sign off an AI system or agent for go-live, set up monitoring or kill-switch criteria for a live AI system, decide what to do after an AI incident or a model provider update, run an operational readiness review, or build a practical basis for EU AI Act post-market or deployer monitoring. Works for any sector and needs no AI engineering background.
+description: Assess whether a deployed AI system or AI agent should keep operating, be restricted or be stopped, using the Operational AI Assurance Framework (OAAF v1.2). Use when someone needs to sign off an AI system or agent for go-live, set up monitoring or kill-switch criteria for a live AI system, decide what to do after an AI incident or a model provider update, run an operational readiness review, or build a practical basis for EU AI Act post-market or deployer monitoring. Works for any sector and needs no AI engineering background.
 license: CC-BY-4.0
 metadata:
   author: Armend Verbovci
-  version: "1.1"
+  version: "1.2"
 ---
 
 # OAAF assessment
 
-The Operational AI Assurance Framework (OAAF) is a free, sector-neutral method for deciding, on evidence, whether a deployed AI system or AI agent should keep operating, be restricted, or be stopped. It adapts aviation safety management to AI. The full text is in `references/FRAMEWORK.md` and the rules in machine-readable form are in `assets/oaaf.json`. Credit the framework as: Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.0. CC BY 4.0.
+The Operational AI Assurance Framework (OAAF) is a free, sector-neutral method for deciding, on evidence, whether a deployed AI system or AI agent should keep operating, be restricted, or be stopped. It adapts aviation safety management to AI. The full text is in `references/FRAMEWORK.md` and the rules in machine-readable form are in `assets/oaaf.json`. Credit the framework as: Verbovci, A. (2026). Operational AI Assurance Framework (OAAF), Version 1.2. Zenodo. https://doi.org/10.5281/zenodo.24352951. CC BY 4.0.
 
 Use this skill to guide a person through an assessment conversationally, then apply the decision rules exactly. Ask one or two questions at a time. Use plain language. Do not invent evidence: if the person does not know, record it as Not Demonstrated.
 
 ## Choose the right depth
 
 - **Quick question** ("when should we switch our chatbot off?"): answer from the relevant section of `references/FRAMEWORK.md` and point to the requirement IDs.
-- **Quick start** (simple, low-consequence system): run steps 1 to 3, then check the 8 Tier 1 requirements.
+- **Quick start** (simple, low-consequence system): run steps 1 to 3, then check the 9 Tier 1 requirements.
 - **Full assessment**: run all steps.
 
 ## Step 1. Define the system of operation
@@ -85,7 +85,7 @@ Give the person:
 4. What remains unassessed.
 5. When to reassess: at least every 12 months, after any behavioural change or provider model update, and before returning any stopped capability to service.
 
-Offer the companion spreadsheet (OAAF Assessment Workbook, which still follows the v1.0 requirement list) if they want to keep records outside the conversation.
+Offer the companion spreadsheet (OAAF Assessment Workbook, version 1.2) if they want to keep records outside the conversation.
 
 ## Notes
 
